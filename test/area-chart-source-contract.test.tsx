@@ -50,7 +50,8 @@ const svg = () =>
   );
 const model = (
   props: Partial<AreaChartProps>,
-  ref?: React.Ref<AreaChartHandle>
+  ref?: React.Ref<AreaChartHandle>,
+  readoutDelay: number | null = 0
 ) => (
   <PanelUIProvider reducedMotion>
     <AreaChart data={DATA} {...props} ref={ref}>
@@ -61,7 +62,7 @@ const model = (
       <AreaChart.Skeleton />
       <AreaChart.XAxis />
       <AreaChart.YAxis />
-      <AreaChart.Tooltip />
+      <AreaChart.Tooltip activateAfterLongPress={readoutDelay ?? undefined} />
       <Probe />
     </AreaChart>
   </PanelUIProvider>
@@ -178,4 +179,35 @@ it("ignores nonfinite explicit domains before building drawable area paths", () 
   expect(
     areaChartExtent(DATA, ["direct", "search"], false, [Number.NaN, Infinity])
   ).toEqual([0, 54]);
+});
+
+it("holds before reading and lets a quick tap or a swipe leave the readout idle", async () => {
+  setTestMeasurement(300, 375);
+  render(model({}, undefined, null));
+  await settle();
+  const canvas = document.querySelector("canvas.panel-area-pointer");
+  if (!canvas) {
+    throw new Error("Missing area pointer");
+  }
+  const point = { identifier: 1, x: 126, y: 50 };
+  vi.useFakeTimers();
+  try {
+    fireEvent.touchStart(canvas, { touches: [point] });
+    fireEvent.touchEnd(canvas);
+    act(() => vi.advanceTimersByTime(180));
+    expect(probe().activeIndex).toBe(-1);
+    fireEvent.touchStart(canvas, { touches: [point] });
+    fireEvent.touchMove(canvas, { touches: [{ ...point, y: 71 }] });
+    act(() => vi.advanceTimersByTime(180));
+    expect(probe().activeIndex).toBe(-1);
+    fireEvent.touchStart(canvas, { touches: [point] });
+    act(() => vi.advanceTimersByTime(179));
+    expect(probe().activeIndex).toBe(-1);
+    act(() => vi.advanceTimersByTime(1));
+    expect(probe().activeIndex).toBe(1);
+    fireEvent.touchEnd(canvas);
+    expect(probe().activeIndex).toBe(-1);
+  } finally {
+    vi.useRealTimers();
+  }
 });

@@ -53,7 +53,7 @@ const model = (props: Partial<BarChartProps>) => (
       <BarChart.Skeleton />
       <BarChart.XAxis />
       <BarChart.YAxis />
-      <BarChart.Tooltip />
+      <BarChart.Tooltip activateAfterLongPress={0} />
       <Probe />
     </BarChart>
   </PanelUIProvider>

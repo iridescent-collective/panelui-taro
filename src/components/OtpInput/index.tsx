@@ -100,7 +100,7 @@ export const OtpInput = forwardRef<InputHandle, OtpInputProps>(
           <NativeInput
             {...props}
             ref={state.native}
-            value={state.value}
+            defaultValue={state.initialNativeValue}
             type={type === "numeric" ? "number" : "text"}
             maxlength={length}
             disabled={state.blocked}
@@ -108,7 +108,6 @@ export const OtpInput = forwardRef<InputHandle, OtpInputProps>(
             aria-label={accessibilityLabel ?? props["aria-label"]}
             aria-disabled={!!disabled}
             aria-invalid={invalid}
-            cursor={state.value.length}
             onInput={state.onInput}
             onFocus={state.onFocus}
             onBlur={state.onBlur}

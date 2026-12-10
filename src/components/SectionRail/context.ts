@@ -1,5 +1,7 @@
 import { createContext, useContext } from "react";
 
+import type { ElementLayout } from "../../hooks/use-element-layout";
+
 import type { SectionRailPlacement, SectionRailAlign } from "./types";
 
 export interface SectionRailContextValue {
@@ -10,6 +12,7 @@ export interface SectionRailContextValue {
   onValueChange: (value: string) => void;
   placement: SectionRailPlacement;
   align: SectionRailAlign;
+  anchor: ElementLayout | null;
 }
 export const SectionRailContext = createContext<SectionRailContextValue | null>(
   null

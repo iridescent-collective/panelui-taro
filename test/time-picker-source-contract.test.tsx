@@ -550,3 +550,16 @@ it("wheel row appearance updates do not retain a stale scroll command while drag
   expect(changed).not.toHaveBeenCalled();
   fireEvent.touchCancel(column());
 });
+
+it("a wheel tap selects the visible row without waiting for a scroll event", () => {
+  const changed = vi.fn();
+  render(wrapper(
+    <TimePicker presentation="inline" hourCycle={24} defaultValue={{ hour: 9, minute: 0 }} onValueChange={changed} />
+  ));
+  const wheel = column();
+  const row = within(wheel).getByText("10");
+  fireEvent.touchStart(row);
+  fireEvent.touchEnd(row);
+  fireEvent.click(row);
+  expect(changed).toHaveBeenCalledExactlyOnceWith({ hour: 10, minute: 0 });
+});

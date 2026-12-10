@@ -201,7 +201,7 @@ export const PlannerDetails = ({
       open={selected !== null}
       onOpenChange={(open) => !open && select(null)}
     >
-      <Dialog.Content className={cn("gap-[24px]", className)}>
+      <Dialog.Content scrollable={false} className={cn("gap-[24px]", className)}>
         <View className="flex flex-col gap-[4px]">
           <Dialog.Title>
             {title ??

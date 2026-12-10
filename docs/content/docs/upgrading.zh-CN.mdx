@@ -5,7 +5,14 @@ description: "版本对齐、依赖兼容性与源码覆盖范围。"
 
 ## Native 版本
 
-包版本 **1.0.0** 对齐 PanelUI Native。源码基线仍是 **0.112.0**，提交 `3812a4509eb8b935b14a4f8f173a82d603030491`，另有部分后续修复。版本一致不代表全部能力已实现；Camera 和 ImageViewer RTL 已移植，平台限制见[平台差异](./platform)。
+包版本 **1.7.1** 对齐 PanelUI Native。源码基线仍是 **0.112.0**，提交 `3812a4509eb8b935b14a4f8f173a82d603030491`，另有部分后续修复。各组件覆盖情况见源码清单。Camera 和 ImageViewer RTL 已移植，平台限制见[平台差异](./platform)。
+
+## Native 1.7.1 同步
+
+- 从 `panelui-taro/week-strip` 导入 `WeekStrip`，从 `panelui-taro/week-hours-grid` 导入 `WeekHoursGrid`。微信示例路径为 `/showcases/native-sync/index`。
+- `BottomSheet.Content size` 支持逻辑尺寸与屏幕百分比。`Dialog.Content` 默认滚动，并固定直接子节点 `Dialog.Footer`。内含滚动区或滚轮时可设置 `scrollable={false}`。
+- `SectionRail.edges` 相对父容器定位。父容器贴屏时，可将安全区距离传给 `edges`。
+- 图表默认按住 180 毫秒显示读数。需要触碰即显示时，在 Tooltip 或 Cursor 上传入 `activateAfterLongPress={0}`。
 
 ## Native 1.0.0 对齐
 

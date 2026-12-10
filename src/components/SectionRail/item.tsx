@@ -42,7 +42,7 @@ export const SectionRailItem = ({
         weight={selected ? "medium" : "normal"}
         className={
           selected
-            ? "text-[var(--panel-foreground)]"
+            ? "text-[color:var(--panel-accent-foreground)]"
             : "text-[var(--panel-muted-foreground)]"
         }
         numberOfLines={2}

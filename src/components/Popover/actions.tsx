@@ -68,7 +68,14 @@ export const PopoverTrigger = ({ children }: PopoverTriggerProps) => {
   };
   return (
     <View id={measured.id}>
-      {cloneElement(children, { onClick: press, onPress: press })}
+      {cloneElement(children, {
+        onClick: press,
+        onPress: press,
+        "aria-expanded": open,
+        ...(typeof children.type === "string" ? {} : {
+          accessibilityState: { ...children.props.accessibilityState, expanded: open },
+        }),
+      })}
     </View>
   );
 };

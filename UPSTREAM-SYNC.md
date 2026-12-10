@@ -14,6 +14,20 @@ This log records selected Native changes and source provenance. Usage and platfo
 
 The 140 baseline records in `source-manifest.json` remain pinned to Native 0.112.0 at `3812a4509eb8b935b14a4f8f173a82d603030491`. Camera has a supplemental record. Alignment versions do not replace their source hashes, implementation states or acceptance states.
 
+## Native 1.7.1 — 2026-12-10
+
+Source release: `d91e8ac7f5792f7bd877a9b742fa6cf4053d749b`. The original baseline and the earlier alignment records are retained.
+
+- Added WeekStrip and WeekHoursGrid, with compiled subpath exports and both components on the isolated Native sync example.
+- Adapted BottomSheet sizes, Dialog scroll and pinned footers, SectionRail container offsets and measured placement, Tabs sizing, calendar touch targets, and the wheel and ruler tap behavior.
+- Added the upstream chart hold APIs to the Taro Canvas readouts. Heatmap uses the same hold handling. Timeline already calls its hooks before branching on orientation.
+- Updated the Moon light/dark theme, selected accent contrast, menu sizing, and overlay accessibility. WeChat keeps the existing input-focus mechanism and accessibility roles. The upstream VoiceOver focus API, Expo/Android blur target and system appearance setter depend on runtimes outside Taro.
+- Source hashes are pinned in the 1.7.1 entry in `source-manifest.json`. Device and screen-reader acceptance remain pending.
+
+## XCL compatibility fixes — 2026-12-10
+
+Integrated the XCL `panelui-taro@1.0.0` patch into the 1.7.1 TypeScript sources. AIInput forwards the caller's native keyboard adjustment preference. OtpInput reconciles the native editor after the latest input commits. PageHeader measures the real header before moving it out of flow and inserting an equal-height placeholder. These changes retain the Native source hashes and coverage records above.
+
 ## Taro feedback integration — 2026-11-04
 
 Reviewed Native `src/primitives/portal.tsx`, `portal-store.ts`, and `src/components/toast/{index.tsx,toast-store.ts}`. Native `closable` only controls the close button; swipe dismissal remains enabled independently. The Taro-specific optional `swipeToDismiss` flag defaults to the existing behavior and lets persistent business loading feedback opt out explicitly.

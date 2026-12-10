@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 
+import type { BottomSheetSize } from "../BottomSheet";
+
 export type SelectPresentation = "sheet" | "inline" | "overlay";
 export type SelectSize = "xs" | "sm" | "md" | "lg" | "xl";
 export interface SelectItemProps {
@@ -27,7 +29,7 @@ export interface SelectSheetProps {
 
   nativeBackground?: boolean | string;
 
-  size?: "auto" | "half" | "full";
+  size?: BottomSheetSize;
 }
 export interface SelectProps {
   className?: string;
@@ -39,6 +41,10 @@ export interface SelectProps {
   onValueChange: (value: string) => void;
 
   placeholder?: string;
+
+  accessibilityLabel?: string;
+
+  accessibilityHint?: string;
 
   disabled?: boolean;
 

@@ -108,6 +108,7 @@ const PopoverLayer = (props: PopoverContentProps) => {
     panel.position?.placement ?? placement,
     overshootClamping
   );
+  const backdropActive = Boolean(dismissLabel) && dismissible && open;
   useBackHandler(open && dismissible, () => setOpen(false));
   return (
     <View className="fixed inset-0 z-[1000]">
@@ -116,9 +117,10 @@ const PopoverLayer = (props: PopoverContentProps) => {
       ) : null}
       <View
         className="absolute inset-0"
-        aria-label={dismissLabel || undefined}
-        aria-hidden={dismissLabel === false}
-        aria-disabled={!dismissible || !open}
+        role={backdropActive ? "button" : undefined}
+        aria-role={backdropActive ? "button" : undefined}
+        aria-label={backdropActive ? dismissLabel || undefined : undefined}
+        aria-hidden={!backdropActive}
         onClick={() => {
           if (dismissible && open) {
             setOpen(false);

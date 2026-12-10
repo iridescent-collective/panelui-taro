@@ -8,12 +8,14 @@ import type { SelectProps, SelectItemProps } from "./types";
 export const NativeSelect = ({
   value,
   disabled,
+  accessibilityLabel,
+  accessibilityHint,
   nativeAppearance,
   onValueChange,
   options,
 }: Pick<
   SelectProps,
-  "value" | "disabled" | "nativeAppearance" | "onValueChange"
+  "value" | "disabled" | "nativeAppearance" | "onValueChange" | "accessibilityLabel" | "accessibilityHint"
 > & { options: SelectItemProps[] }) => {
   const [revision, setRevision] = useState(0);
   const mounted = useRef(true);
@@ -52,6 +54,9 @@ export const NativeSelect = ({
           pointerEvents: disabled ? "none" : "auto",
         }}
         aria-disabled={Boolean(disabled)}
+        aria-label={accessibilityLabel}
+        aria-description={accessibilityHint}
+        aria-valuetext={accessibilityLabel ? options[index]?.label : undefined}
         onChange={(event) => request(event.detail.value[0] ?? index)}
       >
         <PickerViewColumn>
@@ -77,7 +82,7 @@ export const NativeSelect = ({
       value={index}
       onChange={(event) => request(Number(event.detail.value))}
     >
-      <View className="py-[16px]">
+      <View className="py-[16px]" aria-role="button" aria-label={accessibilityLabel} aria-description={accessibilityHint} aria-valuetext={accessibilityLabel ? options[index]?.label : undefined}>
         <Text>{options[index]?.label}</Text>
       </View>
     </Picker>

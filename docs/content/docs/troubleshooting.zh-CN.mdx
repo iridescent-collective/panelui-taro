@@ -42,6 +42,8 @@ description: "排查 Taro 与微信端常见集成问题。"
 
 不要重复添加状态栏占位或在原生导航页面叠加自定义导航。测量在 nextTick 和窗口变化时更新，同窗口无效胶囊读数复用有效值；浮层可用 `readPageHeaderNavigationMetrics()` 读取同一套尺寸。安全区层保留原有 card/page 样式，导航行允许撑高，未开启 navigation 时保持原行为。
 
+如果首帧估算的占位短于标题和操作区，自定义导航会让正文跳动。`fixed` 和 `placeholder` 同时启用时，PageHeader 会先留在文档流中并重试测量，再在同一次渲染中固定导航栏和插入等高占位。自动化检查覆盖首轮测量缺失和后续布局变化。
+
 ### 主题圆角、透明度或交互态不对
 
 Fab、ImageViewer、图表 tooltip、Sortable、StackCard 和 Tour 使用 `--panel-radius-*`，避免硬编码圆角。FileUpload 淡色背景应将主题颜色的 alpha 与目标透明度相乘，并保留按压态；SectionProgress 保留选中背景。MarkdownEditor 和 Tour 操作按钮需保留目标尺寸。排查时同时检查组件 class、主题样式和生产 WXSS。
@@ -50,6 +52,8 @@ Fab、ImageViewer、图表 tooltip、Sortable、StackCard 和 Tour 使用 `--pan
 
 | 症状 | 原因与处理 |
 | --- | --- |
+| AI 输入框被键盘盖住 | `AIInput.Field adjustPosition` 会传给微信原生 textarea，默认是 `false`。由微信调整页面位置时，在 `AIInput` 上设置 `avoidKeyboard={false}` 以关闭组件库的键盘避让。 |
+| 验证码输入时数字回跳或丢失 | 原生输入框保留已接收的键入，`OtpInput` 只在原生值与最新接受或过滤后的值不一致时同步。自动化检查覆盖连续输入和受控拒绝，软键盘与短信自动填充需在真机验收。 |
 | 隐藏验证码输入框在真机露出 | `OtpInput` 和 `Input visuallyHidden` 保留位于可见单元格外、1px 大小且文字与光标透明的原生输入框。仅设 opacity 不足以隐藏获得焦点后的原生层；保留 ref 或 `focus` 聚焦入口，隐藏样式优先于调用方样式。 |
 | Textarea 自动增高过多 | `detail.height` 可能已包含 padding。`autoGrow` 用 `lineCount × lineHeight` 计算内容高度，限制在 rows/maxRows 内，并允许删除后缩回；内容尺寸回调仍使用平台测量值。 |
 | AIInput 行内文字不居中或标题挡操作 | 按行数、行高和框高计算上下 padding，统一行高；Sheet 的绝对定位标题装饰层使用 `pointer-events-none`。 |
@@ -109,3 +113,11 @@ Image 中的 SVG 无法继承页面 CSS 变量和文字颜色，应将具体主�
 Camera 按本地化标签实际位置更新模式滑块，录制时锁定模式切换；缩放刻度、档位与真实 zoom 联动。快门保留完整外环和停止录制圆盘，权限提示在上下控制区之间居中。
 
 回归测试位于组件库 `test/`，文档、自动化、开发者工具与真机验收分别记录。构建通过不能证明设备表现：目标设备仍需检查字体与主题、短信填充与键盘、摄像头/麦克风权限及录制结果，以及 Canvas 连续更新、滚动、弹层、前后台切换、边缘、内存和帧率。iOS 闪烁消除或性能改善需要对应真机证据。
+
+### 对话框底栏超出视口，或导航栏浮层偏移
+
+较长的对话框会固定直接子节点 `Dialog.Footer`，并将底栏上方的实测高度传给微信原生 scroll-view。只让 flex 容器收缩会使长内容绘制到弹窗外。内部组件自行处理滚动或拖动时，可设置 `scrollable={false}`。SectionRail 浮层现在按导航栏的实测位置打开。需要为悬浮页头或安全区留空时，设置相对父容器的 `edges`。
+
+### 图表中断滑动，或时间滚轮不便拖动
+
+图表默认按住 180 毫秒才显示读数，按住期间滑动会取消本次读数。需要触碰即读数时，可设 `activateAfterLongPress={0}`。时间滚轮的可见行和标尺刻度可直接点选。自动化覆盖这些交互路径，真机及读屏器验收待完成。

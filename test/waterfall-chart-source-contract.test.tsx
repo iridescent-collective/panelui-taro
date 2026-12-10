@@ -50,7 +50,7 @@ const model = (props: Partial<WaterfallChartProps>) => (
       <WaterfallChart.Skeleton />
       <WaterfallChart.XAxis />
       <WaterfallChart.YAxis />
-      <WaterfallChart.Tooltip />
+      <WaterfallChart.Tooltip activateAfterLongPress={0} />
       <Probe />
     </WaterfallChart>
   </PanelUIProvider>

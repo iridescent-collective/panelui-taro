@@ -2,12 +2,13 @@ import { tv } from "../../lib/variants";
 
 export const dayVariants = tv({
   slots: {
-    cell: "h-[80px] flex-1 items-center justify-center",
+    cell: "h-[88px] flex-1 items-center justify-center",
     band: "absolute inset-y-[4px] bg-[var(--panel-accent)]",
     disc: "h-[72px] w-[72px] items-center justify-center rounded-[var(--panel-radius-lg)]",
     label: "text-[28px] leading-[1.428571]",
   },
   variants: {
+    inRange: { true: { label: "text-[color:var(--panel-accent-foreground)]" } },
     selected: {
       true: {
         disc: "bg-[var(--panel-primary)]",

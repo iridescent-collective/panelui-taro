@@ -24,12 +24,14 @@ const ColumnRow = ({
   index,
   selected,
   pixelHeight,
+  onPick,
   children,
 }: {
   offset: ObservableNumber;
   index: number;
   selected: boolean;
   pixelHeight: number;
+  onPick: (index: number) => void;
   children: string;
 }) => {
   const at = useSyncExternalStore(
@@ -41,6 +43,8 @@ const ColumnRow = ({
   return (
     <View
       style={{ ...rowAppearance(at, index), height: `${pixelHeight}px` }}
+      onClick={() => onPick(index)}
+      aria-hidden
       className={cn("flex flex-col", slots.row())}
     >
       <Text
@@ -118,6 +122,7 @@ export const Column = <T,>({
                   selected={row === index}
                   pixelHeight={scrolling.pixelSpacing}
                   offset={scrolling.signal}
+                  onPick={scrolling.pick}
                 >
                   {label(item)}
                 </ColumnRow>

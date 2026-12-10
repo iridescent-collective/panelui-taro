@@ -68,6 +68,8 @@ export interface LiveLineChartYAxisProps {
   className?: string;
 }
 export interface LiveLineChartTooltipProps {
+  /** Milliseconds to hold before reading. Set 0 to read on contact. */
+  activateAfterLongPress?: number;
   formatValue?: (value: number) => string;
   className?: string;
 }

@@ -107,7 +107,11 @@ export const ToastAction = ({
     />
   );
 };
-export const ToastClose = ({ className, ...props }: ToastCloseProps) => {
+export const ToastClose = ({
+  className,
+  accessibilityLabel = "Dismiss notification",
+  ...props
+}: ToastCloseProps) => {
   const { hide } = useContext(ToastContext);
   const color = useThemeToken("muted-foreground");
   return (
@@ -115,7 +119,8 @@ export const ToastClose = ({ className, ...props }: ToastCloseProps) => {
       <Button
         variant="ghost"
         size="icon"
-        accessibilityLabel="Dismiss notification"
+        accessibilityLabel={accessibilityLabel}
+        hitSlop={10}
         className="h-[48px] w-[48px] rounded-full"
         onPress={hide}
       >

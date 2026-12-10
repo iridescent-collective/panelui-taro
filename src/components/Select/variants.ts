@@ -5,7 +5,7 @@ export const selectVariants = tv({
     trigger:
       "flex w-full flex-row items-center justify-between gap-[24px] rounded-[var(--panel-radius-lg)] border-[2px] border-solid border-[var(--panel-input)] bg-[var(--panel-background)] px-[32px] py-[28px]",
     triggerLabel:
-      "flex-1 text-[32px] leading-[1.5] font-medium text-[color:var(--panel-foreground)]",
+      "min-w-0 grow shrink text-[32px] leading-[1.5] font-medium text-[color:var(--panel-foreground)]",
     placeholder:
       "flex-1 text-[32px] leading-[1.5] text-[color:var(--panel-muted-foreground)]",
     list: "overflow-hidden rounded-[var(--panel-radius-xl)] border-[2px] border-solid border-[var(--panel-border)] bg-[var(--panel-popover)] p-[16px] shadow-sm",
@@ -45,7 +45,7 @@ export const selectVariants = tv({
       },
     },
     selected: {
-      true: { item: "bg-[var(--panel-accent)]" },
+      true: { item: "bg-[var(--panel-accent)]", itemLabel: "text-[color:var(--panel-accent-foreground)]" },
     },
     disabled: {
       true: { trigger: "opacity-[0.64]" },

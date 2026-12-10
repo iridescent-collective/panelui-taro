@@ -1,4 +1,5 @@
 import { Canvas, View } from "@tarojs/components";
+import { CHART_READOUT_HOLD } from "../../primitives/use-canvas-hold";
 import { useId } from "react";
 
 import { columnValues, compactNumber, xOf, yOf } from "../../lib/chart";
@@ -11,6 +12,7 @@ import { useChartPointer } from "./use-pointer";
 
 export const LineChartTooltip = Object.assign(
   ({
+    activateAfterLongPress = CHART_READOUT_HOLD,
     color,
     showLabel = true,
     formatValue,
@@ -26,7 +28,7 @@ export const LineChartTooltip = Object.assign(
     } = useChart("LineChart.Tooltip");
     const [min, max] = useChartDomain();
     const token = useThemeToken("foreground");
-    const pointer = useChartPointer();
+    const pointer = useChartPointer(activateAfterLongPress);
     const id = `panelui-line-touch-${useId().replaceAll(":", "")}`;
     if (status === "loading") {
       return null;
@@ -43,7 +45,6 @@ export const LineChartTooltip = Object.assign(
         <Canvas
           id={id}
           type="2d"
-          disableScroll={data.length > 1}
           aria-hidden
           className="panel-line-pointer absolute inset-0 h-full w-full"
           {...pointer}

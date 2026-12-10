@@ -120,7 +120,7 @@ const pointerModel = (data = DATA) => (
   <PanelUIProvider reducedMotion>
     <Plot data={data}>
       <Plot.Bars dataKey="v" />
-      <Plot.Cursor />
+      <Plot.Cursor activateAfterLongPress={0} />
       <Probe />
     </Plot>
   </PanelUIProvider>
@@ -261,7 +261,7 @@ it("band cursor selects native local coordinates, deduplicates and resets cancel
     <PanelUIProvider reducedMotion>
       <Plot data={DATA} onActiveIndexChange={change}>
         <Plot.Bars dataKey="v" />
-        <Plot.Cursor />
+        <Plot.Cursor activateAfterLongPress={0} />
         <Plot.Tooltip />
         <Probe />
       </Plot>
@@ -393,7 +393,7 @@ it("Overlay passes through its frame and enables only bounded interactive childr
     <PanelUIProvider reducedMotion>
       <Plot data={DATA}>
         <Plot.Line dataKey="v" />
-        <Plot.Cursor />
+        <Plot.Cursor activateAfterLongPress={0} />
         <Plot.Overlay>
           <button
             type="button"
@@ -602,7 +602,7 @@ const loadingTooltipModel = (loading: boolean, content: () => string) => (
   <PanelUIProvider reducedMotion>
     <Plot data={DATA} status={loading ? "loading" : "ready"}>
       <Plot.Line dataKey="v" />
-      <Plot.Cursor />
+      <Plot.Cursor activateAfterLongPress={0} />
       <Plot.Tooltip>{content}</Plot.Tooltip>
     </Plot>
   </PanelUIProvider>

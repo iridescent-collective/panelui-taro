@@ -59,6 +59,8 @@ export interface AreaChartYAxisProps {
   className?: string;
 }
 export interface AreaChartTooltipProps {
+  /** Milliseconds to hold before reading. Set 0 to read on contact. */
+  activateAfterLongPress?: number;
   color?: string;
   formatValue?: (value: number, key: string) => string;
   formatX?: (datum: AreaChartDatum) => string;

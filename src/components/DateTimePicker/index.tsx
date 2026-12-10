@@ -49,7 +49,7 @@ const DateTimePickerRoot = (props: DateTimePickerProps) => {
     return (
       <Dialog open={model.open} onOpenChange={model.setOpen}>
         <Dialog.Trigger>{trigger}</Dialog.Trigger>
-        <Dialog.Content blur className="items-center gap-0 p-[32px]">
+        <Dialog.Content scrollable={false} blur className="items-center gap-0 p-[32px]">
           {panel}
           <Dialog.Close>
             <Button className="mt-[24px] w-full">{doneLabel}</Button>

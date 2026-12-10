@@ -20,3 +20,5 @@ The Taro acceptance example extends Custom colours with an expanding row (`activ
 
 
 The completion sync adds Camera's Photo and video, Profile photo and Short clip compositions from `apps/example/src/data/demos/chunk-10.tsx` at checkout `98523ddb17f26402df7181e8a306e074d0113ece`, and adapts the ImageViewer RTL behavior from the same checkout into a local-image acceptance variant. The catalogue now has 141 components and 784 variants. The separate Native sync showcase is a Taro-specific acceptance page and is not counted as an upstream catalogue variant.
+
+The Native sync showcase adapts the WeekStrip studio schedule and WeekHoursGrid trainer-hours examples from `apps/example/src/data/demos/chunk-16.tsx` at `d91e8ac7f5792f7bd877a9b742fa6cf4053d749b`.

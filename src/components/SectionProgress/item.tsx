@@ -40,7 +40,7 @@ export const SectionProgressItem = ({
         numberOfLines={2}
         className={
           selected
-            ? "text-[color:var(--panel-foreground)]"
+            ? "text-[color:var(--panel-accent-foreground)]"
             : "text-[color:var(--panel-muted-foreground)]"
         }
       >

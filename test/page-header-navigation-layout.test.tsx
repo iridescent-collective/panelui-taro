@@ -68,6 +68,26 @@ it("measures the complete header for its placeholder without replacing upstream 
     readTaroStyle(document.querySelector(".panel-page-header-placeholder"))
   ).toContain('"height":"272rpx"');
 });
+it("keeps a tall navigation header in flow until a retry can measure it", async () => {
+  setElementMeasurement("late-header", null);
+  render(
+    <PageHeader navigation id="late-header" data-testid="late-header">
+      <PageHeader.Title>Tall title</PageHeader.Title>
+      <PageHeader.Description>Second row</PageHeader.Description>
+    </PageHeader>,
+  );
+  await flush();
+  const header = screen.getByTestId("late-header");
+  expect(readTaroStyle(header) ?? "").not.toContain('"position":"fixed"');
+  expect(document.querySelector(".panel-page-header-placeholder")).toBeNull();
+  setElementMeasurement("late-header", { top: 0, left: 0, width: 375, height: 144 });
+  await waitFor(() => {
+    expect(readTaroStyle(header)).toContain('"position":"fixed"');
+    expect(readTaroStyle(document.querySelector(".panel-page-header-placeholder"))).toContain(
+      '"height":"288rpx"',
+    );
+  });
+});
 it("remeasures changing content instead of clipping it to a navigation row", async () => {
   setElementMeasurement("growing-header", {
     top: 0,

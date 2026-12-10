@@ -1,4 +1,5 @@
 import { Canvas, View } from "@tarojs/components";
+import { CHART_READOUT_HOLD } from "../../primitives/use-canvas-hold";
 import { useContext, useId, useMemo } from "react";
 
 import { columnValues, compactNumber, xOf, yOf } from "../../lib/chart";
@@ -16,7 +17,7 @@ import type { AreaChartTooltipProps } from "./types";
 const LABEL_WIDTH = 132;
 const DOT = 9;
 export const AreaChartTooltip = Object.assign(
-  ({ color, formatValue, formatX, className }: AreaChartTooltipProps) => {
+  ({ activateAfterLongPress = CHART_READOUT_HOLD, color, formatValue, formatX, className }: AreaChartTooltipProps) => {
     const {
       data,
       xDataKey,
@@ -30,7 +31,7 @@ export const AreaChartTooltip = Object.assign(
     const stacked = useContext(AreaChartStackedContext);
     const [min, max] = useChartDomain();
     const stroke = useThemeToken("foreground");
-    const pointer = useChartPointer();
+    const pointer = useChartPointer(activateAfterLongPress);
     const id = `panelui-area-touch-${useId().replaceAll(":", "")}`;
     const stacks = useMemo(
       () =>
@@ -57,7 +58,6 @@ export const AreaChartTooltip = Object.assign(
         <Canvas
           id={id}
           type="2d"
-          disableScroll={data.length > 1}
           aria-hidden
           className="panel-area-pointer absolute inset-0 h-full w-full"
           {...pointer}

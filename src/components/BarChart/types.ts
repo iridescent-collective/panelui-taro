@@ -64,6 +64,8 @@ export interface BarChartYAxisProps {
   className?: string;
 }
 export interface BarChartTooltipProps {
+  /** Milliseconds to hold before reading. Set 0 to read on contact. */
+  activateAfterLongPress?: number;
   formatValue?: (value: number, key: string) => string;
   formatX?: (datum: BarChartDatum) => string;
   className?: string;

@@ -5,9 +5,16 @@ description: "Version alignment, dependency compatibility and source coverage."
 
 ## Native alignment
 
-The package version is **1.0.0**, aligned with PanelUI Native. The source baseline remains **0.112.0**, commit `3812a4509eb8b935b14a4f8f173a82d603030491`, plus selected later fixes. This is not a claim that every Native 1.0.0 capability is implemented.
+The package version is **1.7.1**, aligned with PanelUI Native. The source baseline remains **0.112.0**, commit `3812a4509eb8b935b14a4f8f173a82d603030491`, plus selected later fixes. See the source inventory for coverage per module.
 
 Camera and ImageViewer RTL are ported; platform-specific Camera limits are documented in [Platform differences](./platform). Review the public exports and per-module acceptance status before upgrading an application.
+
+## Native 1.7.1 sync
+
+- Import `WeekStrip` from `panelui-taro/week-strip` and `WeekHoursGrid` from `panelui-taro/week-hours-grid`. Try both on `/showcases/native-sync/index` in the WeChat example.
+- `BottomSheet.Content size` accepts logical points and screen percentages. A `Dialog.Content` scrolls by default and pins a direct `Dialog.Footer`. Set `scrollable={false}` around a nested scroll or wheel picker.
+- `SectionRail.edges` positions the rail within its containing view. Pass insets through `edges` when the container reaches the screen edges.
+- Chart readouts wait 180 ms by default. Set `activateAfterLongPress={0}` on the tooltip or cursor for immediate reading.
 
 ## Native 1.0.0 alignment
 

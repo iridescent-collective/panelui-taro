@@ -1,5 +1,6 @@
 import { Canvas, View } from "@tarojs/components";
 
+import { CHART_READOUT_HOLD } from "../../primitives/use-canvas-hold";
 import { useElementLayout } from "../../hooks/use-element-layout";
 import { compactNumber } from "../../lib/chart";
 import { cn } from "../../lib/utils";
@@ -11,7 +12,7 @@ import type { BarChartTooltipProps } from "./types";
 
 const LABEL_WIDTH = 132;
 export const BarChartTooltip = Object.assign(
-  ({ formatValue, formatX, className }: BarChartTooltipProps) => {
+  ({ activateAfterLongPress = CHART_READOUT_HOLD, formatValue, formatX, className }: BarChartTooltipProps) => {
     const {
       data,
       xDataKey,
@@ -22,7 +23,7 @@ export const BarChartTooltip = Object.assign(
     } = useChart("BarChart.Tooltip");
     const { orientation } = useBarChartSettings();
     const horizontal = orientation === "horizontal";
-    const pointer = useChartPointer((x, y) => {
+    const pointer = useChartPointer(activateAfterLongPress, (x, y) => {
       if (!data.length) {
         return -1;
       }
@@ -66,7 +67,6 @@ export const BarChartTooltip = Object.assign(
         <Canvas
           type="2d"
           aria-hidden
-          disableScroll={data.length > 0}
           className="panel-bar-pointer absolute inset-0 h-full w-full"
           {...pointer}
         />

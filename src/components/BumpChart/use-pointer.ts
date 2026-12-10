@@ -1,12 +1,11 @@
 import { getWindowInfo } from "@tarojs/taro";
 import { useEffect, useRef } from "react";
 
+import { useCanvasHold } from "../../primitives/use-canvas-hold";
 import { readCanvasPoints } from "../../primitives/canvas-touch";
 import { useChart } from "./context";
 
-export const useBumpPointer = (
-  resolvePoint?: (x: number, y: number) => number
-) => {
+export const useBumpPointer = (hold: number, resolvePoint?: (x: number, y: number) => number) => {
   const latestResolver = useRef(resolvePoint);
   latestResolver.current = resolvePoint;
   const context = useChart("BumpChart pointer");
@@ -24,16 +23,6 @@ export const useBumpPointer = (
     contact.current = null;
     latest.current.setActiveIndexJS(-1);
   };
-  useEffect(() => {
-    finish();
-  }, [
-    context.data,
-    context.status,
-    context.plot.width,
-    context.plot.left,
-    context.plot.height,
-    context.plot.top,
-  ]);
   useEffect(() => finish, []);
   const resolve = (x: number, y: number) => {
     const { current } = contact;
@@ -86,10 +75,21 @@ export const useBumpPointer = (
     }
     resolve(point.x, point.y);
   };
-  return {
+  const pointer = useCanvasHold({
     onTouchCancel: finish,
     onTouchEnd: finish,
     onTouchMove,
     onTouchStart,
-  };
+  }, hold);
+  useEffect(() => {
+    pointer.onTouchCancel();
+  }, [
+    context.data,
+    context.status,
+    context.plot.width,
+    context.plot.left,
+    context.plot.height,
+    context.plot.top,
+  ]);
+  return pointer;
 };

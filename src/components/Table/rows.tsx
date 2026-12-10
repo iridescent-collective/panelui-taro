@@ -7,6 +7,7 @@ import { AnimatedPressable } from "../../primitives/animated-pressable";
 import {
   TableContext,
   TableRowContext,
+  TableRowSelectedContext,
   useRowCells,
   useSectionRows,
 } from "./context";
@@ -119,7 +120,9 @@ export const TableRow = forwardRef<ComponentRef<typeof View>, TableRowProps>(
         onPress={press}
         className={classes}
       >
-        {cells}
+        <TableRowSelectedContext.Provider value={Boolean(selected)}>
+          {cells}
+        </TableRowSelectedContext.Provider>
       </AnimatedPressable>
     ) : (
       <View
@@ -131,7 +134,9 @@ export const TableRow = forwardRef<ComponentRef<typeof View>, TableRowProps>(
         aria-selected={Boolean(selected)}
         className={classes}
       >
-        {cells}
+        <TableRowSelectedContext.Provider value={Boolean(selected)}>
+          {cells}
+        </TableRowSelectedContext.Provider>
       </View>
     );
   }

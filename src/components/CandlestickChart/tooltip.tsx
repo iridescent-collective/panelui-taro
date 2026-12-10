@@ -1,5 +1,6 @@
 import { Canvas, View } from "@tarojs/components";
 
+import { CHART_READOUT_HOLD } from "../../primitives/use-canvas-hold";
 import { compactNumber } from "../../lib/chart";
 import { cn } from "../../lib/utils";
 import { useThemeToken } from "../../theme/use-theme";
@@ -22,6 +23,7 @@ const OhlcRow = ({ label, value }: { label: string; value: string }) => (
 );
 export const CandlestickChartTooltip = Object.assign(
   ({
+    activateAfterLongPress = CHART_READOUT_HOLD,
     formatValue = compactNumber,
     formatX,
     showChange = true,
@@ -35,7 +37,7 @@ export const CandlestickChartTooltip = Object.assign(
       activeIndexJS: index,
     } = useChart("CandlestickChart.Tooltip");
     const { openKey, highKey, lowKey, closeKey } = useCandleSettings();
-    const pointer = useChartPointer((x) =>
+    const pointer = useChartPointer(activateAfterLongPress, (x) =>
       data.length
         ? Math.max(
             0,
@@ -71,7 +73,6 @@ export const CandlestickChartTooltip = Object.assign(
         <Canvas
           type="2d"
           aria-hidden
-          disableScroll={data.length > 0}
           className="panel-candle-pointer absolute inset-0 h-full w-full"
           {...pointer}
         />

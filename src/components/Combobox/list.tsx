@@ -86,7 +86,7 @@ export const ComboboxList = <Mode extends ComboboxMode>({
         onTouchCancel={model.onListSettled}
         onScrollEnd={model.onListSettled}
       >
-        <View id={natural.id} className="flex flex-col gap-[8px]">
+        <View id={natural.id} className={cn("flex flex-col gap-[8px]", presentation === "overlay" && contentWidth === "content" && "w-max max-w-full")}>
           {body}
         </View>
       </ScrollView>
@@ -122,7 +122,9 @@ export const ComboboxList = <Mode extends ComboboxMode>({
             model.keyboardHeight,
             offset,
             model.flipped ?? false,
-            contentWidth
+            contentWidth,
+            model.screenWidth,
+            natural.layout ? natural.layout.width + 16 : undefined
           )}
         >
           {list}

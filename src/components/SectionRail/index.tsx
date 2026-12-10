@@ -1,6 +1,8 @@
 import { View } from "@tarojs/components";
 
-import { useWindowMetrics } from "../../hooks/use-window-metrics";
+import { useMemo } from "react";
+
+import { useElementLayout } from "../../hooks/use-element-layout";
 import { mergeStyle } from "../../lib/styles";
 import { cn } from "../../lib/utils";
 import { textChildren } from "../primitives/Text";
@@ -21,6 +23,7 @@ export type {
   SectionRailItemProps,
   SectionRailPlacement,
   SectionRailAlign,
+  SectionRailEdges,
 } from "./types";
 const SectionRailRoot = ({
   className,
@@ -35,6 +38,8 @@ const SectionRailRoot = ({
   onOpenChange,
   closeDelay = 300,
   offset = 12,
+  edges,
+  id,
   children,
   style,
   ...props
@@ -50,12 +55,20 @@ const SectionRailRoot = ({
     open,
     value,
   });
-  const { insets } = useWindowMetrics();
-  const context = { ...state, align, placement };
+  const top = edges?.top ?? 0;
+  const bottom = edges?.bottom ?? 0;
+  const side = (edges?.[placement] ?? 0) + offset;
+  const measurementInput = useMemo(
+    () => ({ align, bottom, children, className, open: state.open, placement, side, style, top }),
+    [align, bottom, children, className, state.open, placement, side, style, top]
+  );
+  const rail = useElementLayout(true, measurementInput, id, false);
+  const context = { ...state, align, placement, anchor: rail.layout };
   return (
     <SectionRailContext.Provider value={context}>
       <View
         {...props}
+        id={rail.id}
         className={cn(
           "panelui-sectionrail-root absolute flex flex-col",
           ALIGNMENT[align],
@@ -63,12 +76,13 @@ const SectionRailRoot = ({
           className
         )}
         style={mergeStyle(
-          { pointerEvents: "none" },
-          style ?? {
-            [placement]: `${((placement === "right" ? insets.right : insets.left) + offset) * 2}rpx`,
-            bottom: `${insets.bottom * 2}rpx`,
-            top: `${insets.top * 2}rpx`,
-          }
+          {
+            pointerEvents: "none",
+            [placement]: `${side * 2}rpx`,
+            bottom: `${bottom * 2}rpx`,
+            top: `${top * 2}rpx`,
+          },
+          style
         )}
       >
         {textChildren(children)}

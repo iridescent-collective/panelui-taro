@@ -1,4 +1,5 @@
 import { Canvas, View } from "@tarojs/components";
+import { CHART_READOUT_HOLD } from "../../primitives/use-canvas-hold";
 import { useMemo } from "react";
 
 import { compactNumber, xOf } from "../../lib/chart";
@@ -12,6 +13,7 @@ import { useMirrorPointer } from "./use-pointer";
 
 export const MirrorAreaChartTooltip = Object.assign(
   ({
+    activateAfterLongPress = CHART_READOUT_HOLD,
     color,
     formatValue = compactNumber,
     formatX,
@@ -28,7 +30,7 @@ export const MirrorAreaChartTooltip = Object.assign(
       status,
     } = useChart("MirrorAreaChart.Tooltip");
     const frame = useMirrorFrame();
-    const pointer = useMirrorPointer();
+    const pointer = useMirrorPointer(activateAfterLongPress);
     const foreground = useThemeToken("foreground");
     const background = useThemeToken("background");
     const stroke = color ?? foreground;
@@ -105,7 +107,6 @@ export const MirrorAreaChartTooltip = Object.assign(
         <Canvas
           type="2d"
           aria-hidden
-          disableScroll={data.length > 0}
           className="panel-mirror-pointer absolute inset-0 h-full w-full"
           {...pointer}
         />

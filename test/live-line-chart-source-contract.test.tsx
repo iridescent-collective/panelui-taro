@@ -54,7 +54,7 @@ const model = (props: Partial<LiveLineChartProps> = {}, reduced = true) => (
       <LiveLineChart.Tip pulse={false} badge />
       <LiveLineChart.XAxis />
       <LiveLineChart.YAxis />
-      <LiveLineChart.Tooltip />
+      <LiveLineChart.Tooltip activateAfterLongPress={0} />
       <LiveLineChart.Skeleton />
       <Probe />
     </LiveLineChart>

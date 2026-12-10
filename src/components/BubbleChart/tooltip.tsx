@@ -1,4 +1,5 @@
 import { Canvas, View } from "@tarojs/components";
+import { CHART_READOUT_HOLD, useCanvasHold } from "../../primitives/use-canvas-hold";
 import { getWindowInfo } from "@tarojs/taro";
 import { useEffect, useId, useRef } from "react";
 
@@ -11,7 +12,7 @@ import { useChart } from "./context";
 import { bubbleHit, bubbleTooltipPosition } from "./math";
 import type { BubbleChartTooltipProps } from "./types";
 
-const usePointer = (hitRadius: number) => {
+const usePointer = (hold: number, hitRadius: number) => {
   const chart = useChart("BubbleChart.Tooltip");
   const latest = useRef({ chart, hitRadius });
   latest.current = { chart, hitRadius };
@@ -23,16 +24,6 @@ const usePointer = (hitRadius: number) => {
     touch.current = null;
     latest.current.chart.setActivePoint(null);
   };
-  useEffect(() => {
-    clear();
-  }, [
-    chart.bubbles,
-    chart.status,
-    chart.plot.width,
-    chart.plot.height,
-    chart.plot.left,
-    chart.plot.top,
-  ]);
   useEffect(() => clear, []);
   const resolve = (x: number, y: number) => {
     const contact = touch.current;
@@ -74,10 +65,25 @@ const usePointer = (hitRadius: number) => {
     }
     resolve(point.x, point.y);
   };
-  return { onTouchCancel: clear, onTouchEnd: clear, onTouchMove, onTouchStart };
+  const pointer = useCanvasHold(
+    { onTouchCancel: clear, onTouchEnd: clear, onTouchMove, onTouchStart },
+    hold
+  );
+  useEffect(() => {
+    pointer.onTouchCancel();
+  }, [
+    chart.bubbles,
+    chart.status,
+    chart.plot.width,
+    chart.plot.height,
+    chart.plot.left,
+    chart.plot.top,
+  ]);
+  return pointer;
 };
 export const BubbleChartTooltip = Object.assign(
   ({
+    activateAfterLongPress = CHART_READOUT_HOLD,
     showLabel = true,
     formatX = compactNumber,
     formatY = compactNumber,
@@ -88,7 +94,7 @@ export const BubbleChartTooltip = Object.assign(
     const { bubbles, plot, xExtent, yExtent, activeIndexJS, status } = useChart(
       "BubbleChart.Tooltip"
     );
-    const pointer = usePointer(hitRadius);
+    const pointer = usePointer(activateAfterLongPress, hitRadius);
     const active =
       bubbles.find((bubble) => bubble.index === activeIndexJS) ?? null;
     const label = useElementLayout(Boolean(active), [
@@ -115,7 +121,6 @@ export const BubbleChartTooltip = Object.assign(
           id={canvasId}
           type="2d"
           aria-hidden
-          disableScroll={bubbles.length > 0}
           className="panel-bubble-pointer absolute inset-0 h-full w-full"
           {...pointer}
         />

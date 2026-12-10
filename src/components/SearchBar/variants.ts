@@ -68,7 +68,7 @@ export const searchBarVariants = tv({
       },
     },
     selected: {
-      true: { item: "bg-[var(--panel-accent)]" },
+      true: { item: "bg-[var(--panel-accent)]", itemLabel: "text-[color:var(--panel-accent-foreground)]" },
     },
   },
   defaultVariants: {

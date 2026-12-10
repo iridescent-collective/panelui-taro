@@ -134,7 +134,7 @@ export const useComboboxModel = <Mode extends ComboboxMode>(
       setFlipped(null);
     }
   }, [open]);
-  const { height: screenHeight } = useWindowMetrics();
+  const { height: screenHeight, width: screenWidth } = useWindowMetrics();
   const keyboard = useKeyboard();
   const keyboardHeight = keyboard.height;
   const dragging = useRef(false);
@@ -285,6 +285,7 @@ export const useComboboxModel = <Mode extends ComboboxMode>(
     query,
     remove,
     screenHeight,
+    screenWidth,
     select,
     setFlipped,
     setFocusInput,

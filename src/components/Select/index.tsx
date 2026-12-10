@@ -59,6 +59,8 @@ const SelectBody = (props: SelectProps) => {
     valueLabel,
     onValueChange,
     placeholder,
+    accessibilityLabel,
+    accessibilityHint,
     disabled,
     size,
     presentation,
@@ -116,6 +118,8 @@ const SelectBody = (props: SelectProps) => {
     return (
       <NativeSelect
         value={value}
+        accessibilityLabel={accessibilityLabel}
+        accessibilityHint={accessibilityHint}
         disabled={disabled}
         nativeAppearance={nativeAppearance}
         onValueChange={onValueChange}
@@ -157,6 +161,9 @@ const SelectBody = (props: SelectProps) => {
         <AnimatedPressable
           id={triggerId}
           accessibilityRole="combobox"
+          accessibilityLabel={accessibilityLabel}
+          accessibilityHint={accessibilityHint}
+          aria-valuetext={accessibilityLabel ? selectedLabel || placeholder : undefined}
           accessibilityState={{ disabled: Boolean(disabled), expanded: open }}
           disabled={disabled}
           hitSlop={size === "xs" ? { bottom: 7, top: 7 } : undefined}

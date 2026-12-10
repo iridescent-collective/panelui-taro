@@ -22,6 +22,7 @@ export const choiceVariants = tv({
     selected: {
       true: {
         row: "border-[var(--panel-primary)] bg-[var(--panel-accent)]",
+        label: "text-[color:var(--panel-accent-foreground)]",
         shortcut:
           "border-[var(--panel-primary-opacity-40)] bg-[var(--panel-primary-opacity-10)]",
         shortcutLabel: "text-[color:var(--panel-primary)]",

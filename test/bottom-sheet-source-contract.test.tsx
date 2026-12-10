@@ -31,6 +31,15 @@ it("source sizes, detached clearance and native detent helper retain their geome
   expect(shouldDismissSheet(20, 900)).toBe(true);
   expect(shouldDismissSheet(30, -400)).toBe(false);
 });
+it("opens custom point and percentage heights within the safe-area cap", () => {
+  const size = (value: Parameters<typeof sheetGeometry>[4]) =>
+    sheetGeometry(800, { bottom: 34, top: 44 }, "ios", false, value).height;
+  expect(size(320)).toBe(320);
+  expect(size("30%")).toBe(240);
+  expect(size("100%")).toBe(748);
+  expect(size("0%")).toBeUndefined();
+  expect(size(-1)).toBeUndefined();
+});
 it("trigger preserves the child's native callback and explicit close still works in a locked sheet", async () => {
   const click = vi.fn();
   render(
@@ -48,8 +57,7 @@ it("trigger preserves the child's native callback and explicit close still works
   fireEvent.click(screen.getByText("打开"));
   expect(click).toHaveBeenCalledTimes(1);
   const dialog = screen.getByRole("dialog");
-  const backdrop = screen.getByLabelText("Close sheet");
-  fireEvent.click(backdrop);
+  expect(screen.queryByLabelText("Close sheet")).toBeNull();
   expect(screen.getByRole("dialog")).toBe(dialog);
   fireEvent.click(screen.getByRole("button", { name: "Close" }));
   await waitFor(() => {

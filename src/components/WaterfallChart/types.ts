@@ -84,6 +84,8 @@ export interface WaterfallChartYAxisProps {
   className?: string;
 }
 export interface WaterfallChartTooltipProps {
+  /** Milliseconds to hold before reading. Set 0 to read on contact. */
+  activateAfterLongPress?: number;
   formatValue?: (step: WaterfallStep) => string;
   formatTotal?: (step: WaterfallStep) => string | null;
   className?: string;

@@ -16,10 +16,15 @@ export interface DialogContentProps extends ComponentProps<typeof View> {
   unstyled?: boolean;
   exitDuration?: number;
   overlayClassName?: string;
+  scrollable?: boolean;
+  contentClassName?: string;
+  closeLabel?: string;
   blur?: boolean;
   children?: ReactNode;
 }
 export interface DialogActionTarget {
+  "aria-expanded"?: boolean;
+  accessibilityState?: { expanded?: boolean; disabled?: boolean; checked?: boolean | "mixed"; selected?: boolean; busy?: boolean };
   onClick?: ComponentProps<typeof View>["onClick"];
   onPress?: ComponentProps<typeof View>["onClick"];
 }

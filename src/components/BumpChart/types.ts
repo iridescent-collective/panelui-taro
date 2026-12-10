@@ -73,6 +73,8 @@ export interface BumpChartLabelsProps {
   className?: string;
 }
 export interface BumpChartTooltipProps {
+  /** Milliseconds to hold before reading. Set 0 to read on contact. */
+  activateAfterLongPress?: number;
   color?: string;
   formatRank?: (rank: number) => string;
   formatX?: (datum: BumpChartDatum) => string;

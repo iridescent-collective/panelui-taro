@@ -13,7 +13,7 @@ export const comboboxVariants = tv({
     list: "overflow-hidden rounded-[var(--panel-radius-xl)] border-[2px] border-solid border-[var(--panel-border)] bg-[var(--panel-popover)] p-[16px] shadow-sm",
     item: "flex flex-row items-center gap-[16px] rounded-[var(--panel-radius-lg)] px-[24px] py-[24px]",
     itemLabel:
-      "flex-1 text-[32px] leading-[1.5] font-medium text-[color:var(--panel-foreground)]",
+      "min-w-0 grow shrink text-[32px] leading-[1.5] font-medium text-[color:var(--panel-foreground)]",
     itemIndicator: "h-[40px] w-[40px] items-center justify-center",
     group: "gap-[8px]",
     groupLabel: "px-[24px] pt-[16px] pb-[8px]",
@@ -22,7 +22,7 @@ export const comboboxVariants = tv({
   },
   variants: {
     selected: {
-      true: { item: "bg-[var(--panel-accent)]" },
+      true: { item: "bg-[var(--panel-accent)]", itemLabel: "text-[color:var(--panel-accent-foreground)]" },
     },
     disabled: {
       true: { field: "opacity-[0.64]" },

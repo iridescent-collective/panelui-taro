@@ -24,6 +24,8 @@ export interface SwitchProps extends Omit<
   disabled?: boolean;
   size?: SwitchSize;
   native?: boolean;
+  /** Draw the track only when the containing row is the switch. */
+  interactive?: boolean;
   label?: string;
   haptics?: boolean;
   accessibilityLabel?: string;
@@ -61,6 +63,7 @@ export const Switch = forwardRef<ComponentRef<typeof View>, SwitchProps>(
       disabled,
       size = "md",
       native,
+      interactive = true,
       label,
       haptics,
       accessibilityLabel,
@@ -86,7 +89,7 @@ export const Switch = forwardRef<ComponentRef<typeof View>, SwitchProps>(
     const transition = reducedMotion
       ? "none"
       : "transform 220ms cubic-bezier(0.22,1,0.36,1), opacity 220ms ease-out";
-    if (native) {
+    if (native && interactive) {
       return (
         <View ref={ref}>
           <NativeSwitchControl
@@ -101,6 +104,38 @@ export const Switch = forwardRef<ComponentRef<typeof View>, SwitchProps>(
         </View>
       );
     }
+    const track = (
+      <View
+        className={slots.track({
+          className: `relative flex flex-col items-start ${className ?? ""}`,
+        })}
+        style={{ direction }}
+      >
+        <View
+          aria-hidden
+          className={slots.activeTrack({ className: activeTrackClassName })}
+          style={{ opacity: value ? 1 : 0, transition }}
+        />
+        <View
+          aria-hidden
+          className={slots.thumb({
+            className: `relative shrink-0 ${thumbClassName ?? ""}`,
+          })}
+          style={{
+            transform: `translateX(${value ? TRAVEL[size] * sign * 2 : 0}rpx)`,
+            transition,
+            ...thumbStyle,
+          }}
+        />
+      </View>
+    );
+    if (!interactive) {
+      return (
+        <View ref={ref} aria-hidden style={{ pointerEvents: "none" }}>
+          {track}
+        </View>
+      );
+    }
     return (
       <AnimatedPressable
         {...hostProps}
@@ -108,6 +143,7 @@ export const Switch = forwardRef<ComponentRef<typeof View>, SwitchProps>(
         pressScale={1}
         disabled={disabled}
         accessibilityRole="switch"
+        aria-checked={value}
         accessibilityLabel={name}
         accessibilityHint={accessibilityHint}
         accessibilityState={{ checked: value, disabled: !!disabled }}
@@ -123,29 +159,7 @@ export const Switch = forwardRef<ComponentRef<typeof View>, SwitchProps>(
           }
         }}
       >
-        <View
-          className={slots.track({
-            className: `relative flex flex-col items-start ${className ?? ""}`,
-          })}
-          style={{ direction }}
-        >
-          <View
-            aria-hidden
-            className={slots.activeTrack({ className: activeTrackClassName })}
-            style={{ opacity: value ? 1 : 0, transition }}
-          />
-          <View
-            aria-hidden
-            className={slots.thumb({
-              className: `relative shrink-0 ${thumbClassName ?? ""}`,
-            })}
-            style={{
-              transform: `translateX(${value ? TRAVEL[size] * sign * 2 : 0}rpx)`,
-              transition,
-              ...thumbStyle,
-            }}
-          />
-        </View>
+        {track}
       </AnimatedPressable>
     );
   }

@@ -146,7 +146,7 @@ it("does not allow a nondismissible backdrop to close, and plain body avoids a n
       dismissible: false,
     })
   );
-  fireEvent.click(screen.getByLabelText("Close drawer"));
+  expect(screen.queryByLabelText("Close drawer")).toBeNull();
   expect(screen.getByRole("dialog")).toBeTruthy();
   expect(document.querySelector(".panel-drawer-body")).toBeNull();
 });

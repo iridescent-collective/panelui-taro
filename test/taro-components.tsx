@@ -231,6 +231,7 @@ export const TaroTextarea = forwardRef<TextareaMockHandle, AnyProps>(
     );
     return createElement("textarea", {
       ...omitBridgeProps(rest),
+      "data-taro-adjust-position": String(props.adjustPosition),
       "data-taro-style": JSON.stringify(props.style),
       "data-weapp-role": props["aria-role"],
       onInput: onInput

@@ -7300,6 +7300,78 @@
         }
       ],
       "target": "./src/components/Camera/index.tsx"
+    },
+    {
+      "module": "week-strip",
+      "sourceCommit": "d91e8ac7f5792f7bd877a9b742fa6cf4053d749b",
+      "implementation": "partial",
+      "acceptance": "pending",
+      "sourceApi": {
+        "exports": [
+          "WeekStrip",
+          "WeekStripMarks",
+          "WeekStripProps",
+          "WeekStripSize",
+          "WeekStripTone"
+        ],
+        "parts": []
+      },
+      "targetApi": {
+        "exports": [
+          "WeekStrip",
+          "WeekStripMarks",
+          "WeekStripProps",
+          "WeekStripSize",
+          "WeekStripTone"
+        ],
+        "parts": []
+      },
+      "missingExports": [],
+      "missingParts": [],
+      "sourceFiles": [
+        {
+          "path": "packages/panelui/src/components/week-strip/index.tsx",
+          "sha256": "76cf04f20c9168bdfb597616b5503b1ac6caa98d207817838fa4b1860f836abb"
+        }
+      ],
+      "target": "./src/components/WeekStrip/index.tsx"
+    },
+    {
+      "module": "week-hours-grid",
+      "sourceCommit": "d91e8ac7f5792f7bd877a9b742fa6cf4053d749b",
+      "implementation": "partial",
+      "acceptance": "pending",
+      "sourceApi": {
+        "exports": [
+          "WeekHoursBlock",
+          "WeekHoursGrid",
+          "WeekHoursGridProps",
+          "WeekHoursLegendItem",
+          "WeekHoursRow",
+          "WeekHoursTone"
+        ],
+        "parts": []
+      },
+      "targetApi": {
+        "exports": [
+          "WeekHoursBlock",
+          "WeekHoursGrid",
+          "WeekHoursGridProps",
+          "WeekHoursLegendItem",
+          "WeekHoursRow",
+          "WeekHoursTone"
+        ],
+        "parts": []
+      },
+      "missingExports": [],
+      "missingParts": [],
+      "sourceFiles": [
+        {
+          "path": "packages/panelui/src/components/week-hours-grid/index.tsx",
+          "sha256": "e0be95e7ef155df139d1a60c70a80b1f54b2386fd3b945abb87e5dee2d7b1ee3"
+        }
+      ],
+      "target": "./src/components/WeekHoursGrid/index.tsx"
     }
   ],
   "alignments": [
@@ -7327,6 +7399,169 @@
         {
           "path": "packages/panelui/src/components/map/native-style.ts",
           "sha256": "eb86299e7c3967d9f4c9031961bd44616fce412234b521f14fe90811c8602c0e"
+        }
+      ]
+    },
+    {
+      "version": "1.7.1",
+      "sourceCommit": "d91e8ac7f5792f7bd877a9b742fa6cf4053d749b",
+      "scope": "Selected Native changes adapted for Taro and WeChat, with platform behavior and acceptance tracked separately in UPSTREAM-SYNC.md.",
+      "sourceFiles": [
+        {
+          "path": "packages/panelui/src/components/area-chart/index.tsx",
+          "sha256": "71b07fa8c9d3b93bd5a59f92f46e067ce39f67b472bfc2aa40c82dd54ecd52d1"
+        },
+        {
+          "path": "packages/panelui/src/components/bar-chart/index.tsx",
+          "sha256": "e56e23d3ce865d1e61f7489a755527d52a804f7a35ee30df4d9bf3cfa116bd4a"
+        },
+        {
+          "path": "packages/panelui/src/components/bottom-sheet/index.tsx",
+          "sha256": "bfd7119cb56ea7b5c32342504f3f592b765bb14b00bf2529558664177fcb703f"
+        },
+        {
+          "path": "packages/panelui/src/components/bubble-chart/index.tsx",
+          "sha256": "c8e84a94438ecbf1954c1d45d24fe39f952e4404dc296a91dce2fc68beb655b6"
+        },
+        {
+          "path": "packages/panelui/src/components/bump-chart/index.tsx",
+          "sha256": "507034fb66901cc08ae1ec68f0fd4ee27991a667ba43a7751d6bee9338350393"
+        },
+        {
+          "path": "packages/panelui/src/components/calendar/index.tsx",
+          "sha256": "cd13b8a788ee7a74522f9c86e0a4ed772d374b4de039c834e295ef77f7ec90fe"
+        },
+        {
+          "path": "packages/panelui/src/components/candlestick-chart/index.tsx",
+          "sha256": "2dab8902356cb68559974066348c132ced0241ff1e1344c7024481ae15e7b6c1"
+        },
+        {
+          "path": "packages/panelui/src/components/checkbox/index.tsx",
+          "sha256": "20639211a76c2ffa602a21a38e4257035ad883a53c67b887764d7feafdea3feb"
+        },
+        {
+          "path": "packages/panelui/src/components/combobox/index.tsx",
+          "sha256": "8a6cb95e8e927f476eb155927cc15d9fa8b0355896ce3c5f5d6a3da1854702ac"
+        },
+        {
+          "path": "packages/panelui/src/components/date-time-picker/index.tsx",
+          "sha256": "ce46f72ffb51961049292ee588f464a8617a68c36fc9f76703a1b26ea6400051"
+        },
+        {
+          "path": "packages/panelui/src/components/dialog/index.tsx",
+          "sha256": "194f3b0b2a2909776205c29bc2d0a594f67586594b5ee06eb6d55667016d655b"
+        },
+        {
+          "path": "packages/panelui/src/components/drawer/index.tsx",
+          "sha256": "45ac053c4a9c082e0c65486b85e8aa274d48940dd3e7f713ddd8df597641ac50"
+        },
+        {
+          "path": "packages/panelui/src/components/heatmap-chart/index.tsx",
+          "sha256": "5389fa3ac2e8e6a554c16642301d63c689a3c92cf9002ccd3bc50ce225cc9ed1"
+        },
+        {
+          "path": "packages/panelui/src/components/line-chart/index.tsx",
+          "sha256": "a42040dbf4b7d436f5ee41c063ef9c98d8a58c526c9bf2784db08bd29e5fd40c"
+        },
+        {
+          "path": "packages/panelui/src/components/live-line-chart/index.tsx",
+          "sha256": "4b19e6bf9c3cf09b90a3783446be28809d47200ab7f4ae5214375e922a466c37"
+        },
+        {
+          "path": "packages/panelui/src/components/mirror-area-chart/index.tsx",
+          "sha256": "0fe9e8b693fbe45f45e50694df5bebe922b55c35edefc2c7fb953c5ca98e1340"
+        },
+        {
+          "path": "packages/panelui/src/components/planner/index.tsx",
+          "sha256": "0690482a4cd85961818ab2e6c3b99adb98e7e7d98d9ce2265516541c006b65e3"
+        },
+        {
+          "path": "packages/panelui/src/components/plot/index.tsx",
+          "sha256": "698614b83e9e85bdd0d9817b752a213261c662760be896758e74eeda1e3bbbf5"
+        },
+        {
+          "path": "packages/panelui/src/components/popover/index.tsx",
+          "sha256": "3fdd6d3914bbec777e80a8bff9319de1005c4219e59d7b797cd4cf69bc61392e"
+        },
+        {
+          "path": "packages/panelui/src/components/pyramid-chart/index.tsx",
+          "sha256": "c9b78c134f06afd34a90230483ff9b9af54993955d06c3efdd1e6c61b82b863f"
+        },
+        {
+          "path": "packages/panelui/src/components/questionnaire/index.tsx",
+          "sha256": "3c9e5ce384e71d836e6fd8950237066f3022f4d8bedbb18ec7e6e323ae69fd8c"
+        },
+        {
+          "path": "packages/panelui/src/components/radio-group/index.tsx",
+          "sha256": "992ff5a5d7dfb88179dcbc67c57c8e16e4f963979dce6b5da9f6f6857e821dd1"
+        },
+        {
+          "path": "packages/panelui/src/components/scatter-chart/index.tsx",
+          "sha256": "7f92336606b509c807a162f8787bcae36e2df5a79a27ecf64d46411dae01200d"
+        },
+        {
+          "path": "packages/panelui/src/components/scroll-blur/index.tsx",
+          "sha256": "8f5c65147b1aa780badd0e11ef09d1bff041a4d073e1334172f91c845173a51a"
+        },
+        {
+          "path": "packages/panelui/src/components/scroll-header/index.tsx",
+          "sha256": "07333825e22995adcfbb20e7fb3ca2a899b5abd947b131da6bd3aed86574bd10"
+        },
+        {
+          "path": "packages/panelui/src/components/search-bar/index.tsx",
+          "sha256": "9e775fa6de311145c38851a72dcfa24e9c070602245134e60ab7131f465b38c7"
+        },
+        {
+          "path": "packages/panelui/src/components/section-progress/index.tsx",
+          "sha256": "1391e730505b80ba14e9b836d34f1eb79ed98f66d4059b2af8dccf901271b7ec"
+        },
+        {
+          "path": "packages/panelui/src/components/section-rail/index.tsx",
+          "sha256": "4e8689a10e9f93149fdeb05c5297094eb50e3b7fd7a1b70211488b05d5f48a2f"
+        },
+        {
+          "path": "packages/panelui/src/components/select/index.tsx",
+          "sha256": "bd313ec59112cbfa541c3381da86da9a4083321c280b66875481b6ab95b30c75"
+        },
+        {
+          "path": "packages/panelui/src/components/switch/index.tsx",
+          "sha256": "653bca66cbc5757652b4aeeb0cbf2f4b450baadde3c342bf74e79abb5a90f854"
+        },
+        {
+          "path": "packages/panelui/src/components/table/index.tsx",
+          "sha256": "e1b36e4d3c9e8b9885641ccc842166b5c3de7539410c79b514df37d71d0de3ae"
+        },
+        {
+          "path": "packages/panelui/src/components/tabs/index.tsx",
+          "sha256": "0adadb2ef158401bdc1274feeaadcd0e6650dbed2c2791dde12393820074ee98"
+        },
+        {
+          "path": "packages/panelui/src/components/time-picker/index.tsx",
+          "sha256": "b01ea1f6f55727858257e5226b13c4b85d2d3038d030c83debe1851c4ae694a0"
+        },
+        {
+          "path": "packages/panelui/src/components/timeline/index.tsx",
+          "sha256": "ca3b856b61acf38f5fdbb11c7dfbb3883a84e436154809e7c211335903c6204d"
+        },
+        {
+          "path": "packages/panelui/src/components/toast/index.tsx",
+          "sha256": "f840d17e9dc2823947af07c02995346c6c3675725090b2887dc755d4a7072817"
+        },
+        {
+          "path": "packages/panelui/src/components/waterfall-chart/index.tsx",
+          "sha256": "81df558b0ee026e60a55b28525796d6c01a8006e8c8e4fb725f0ee7fa23383d1"
+        },
+        {
+          "path": "packages/panelui/src/components/week-hours-grid/index.tsx",
+          "sha256": "e0be95e7ef155df139d1a60c70a80b1f54b2386fd3b945abb87e5dee2d7b1ee3"
+        },
+        {
+          "path": "packages/panelui/src/components/week-strip/index.tsx",
+          "sha256": "76cf04f20c9168bdfb597616b5503b1ac6caa98d207817838fa4b1860f836abb"
+        },
+        {
+          "path": "packages/panelui/theme.css",
+          "sha256": "4711905d08804f8d666921e80a28bff3ea44c05db4d5ac1d7d712ca2f482f91c"
         }
       ]
     }

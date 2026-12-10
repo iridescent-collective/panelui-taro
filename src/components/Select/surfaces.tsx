@@ -155,7 +155,9 @@ export const SelectSurface = ({
           className="min-h-0 shrink"
           style={{ maxHeight: "768rpx" }}
         >
-          {options}
+          <View className={contentWidth === "content" ? "w-max max-w-full" : undefined}>
+            {options}
+          </View>
         </ScrollView>
       </SelectContext.Provider>
     </Popover.Content>

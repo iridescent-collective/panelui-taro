@@ -82,7 +82,7 @@ export const TabsList = ({
       showScrollbar={false}
       scrollLeft={target}
       scrollWithAnimation={settled.current && !animationDisabled}
-      className="shrink-0"
+      className="grow-0 shrink-0"
     >
       {content}
     </ScrollView>

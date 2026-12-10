@@ -1,10 +1,11 @@
 import { getWindowInfo } from "@tarojs/taro";
 import { useEffect, useRef } from "react";
 
+import { useCanvasHold } from "../../primitives/use-canvas-hold";
 import { readCanvasPoints } from "../../primitives/canvas-touch";
 import { useChart } from "./context";
 
-export const useLivePointer = () => {
+export const useLivePointer = (hold: number) => {
   const context = useChart("LiveLineChart pointer");
   const latest = useRef(context);
   latest.current = context;
@@ -20,11 +21,6 @@ export const useLivePointer = () => {
     contact.current = null;
     latest.current.setActivePoint(null);
   };
-  useEffect(() => {
-    if (context.status === "loading") {
-      finish();
-    }
-  }, [context.status]);
   useEffect(() => finish, []);
   const resolve = (x: number) => {
     const touch = contact.current;
@@ -60,7 +56,7 @@ export const useLivePointer = () => {
       Number.isFinite(best.time) && best.time > 0 ? best : null
     );
   };
-  return {
+  const pointer = useCanvasHold({
     onTouchCancel: finish,
     onTouchEnd: finish,
     onTouchMove: (event: unknown) => {
@@ -88,5 +84,11 @@ export const useLivePointer = () => {
       };
       resolve(point.x);
     },
-  };
+  }, hold);
+  useEffect(() => {
+    if (context.status === "loading") {
+      pointer.onTouchCancel();
+    }
+  }, [context.status]);
+  return pointer;
 };

@@ -108,6 +108,7 @@ const DrawerLayer = ({
   );
   const tint = useThemeToken("muted-foreground");
   useBackHandler(open, close);
+  const backdropActive = dismissible && open;
   return (
     <View className="fixed inset-0 z-[1000]" style={{ direction }}>
       <View
@@ -121,13 +122,11 @@ const DrawerLayer = ({
         />
         <View
           className="absolute inset-0"
-          aria-label="Close drawer"
-          aria-disabled={!dismissible || !open}
-          onClick={() => {
-            if (dismissible && open) {
-              close();
-            }
-          }}
+          role={backdropActive ? "button" : undefined}
+          aria-role={backdropActive ? "button" : undefined}
+          aria-label={backdropActive ? "Close drawer" : undefined}
+          aria-hidden={!backdropActive}
+          onClick={backdropActive ? close : undefined}
         />
       </View>
       <View

@@ -11,4 +11,6 @@ export interface ToastIndicatorProps extends ComponentProps<typeof View> {
   iconProps?: { size?: number; color?: string };
   children?: ReactNode;
 }
-export type ToastCloseProps = ComponentProps<typeof View>;
+export interface ToastCloseProps extends ComponentProps<typeof View> {
+  accessibilityLabel?: string;
+}

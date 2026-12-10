@@ -1,6 +1,6 @@
 {
   "name": "panelui-taro",
-  "version": "1.0.0",
+  "version": "1.7.1",
   "private": false,
   "license": "MIT",
   "files": [
@@ -1218,6 +1218,16 @@
       "types": "./dist/components/Timeline/index.d.ts",
       "source": "./src/components/Timeline/index.tsx",
       "default": "./dist/components/Timeline/index.js"
+    },
+    "./week-strip": {
+      "types": "./dist/components/WeekStrip/index.d.ts",
+      "source": "./src/components/WeekStrip/index.tsx",
+      "default": "./dist/components/WeekStrip/index.js"
+    },
+    "./week-hours-grid": {
+      "types": "./dist/components/WeekHoursGrid/index.d.ts",
+      "source": "./src/components/WeekHoursGrid/index.tsx",
+      "default": "./dist/components/WeekHoursGrid/index.js"
     },
     "./waterfall-chart": {
       "types": "./dist/components/WaterfallChart/index.d.ts",

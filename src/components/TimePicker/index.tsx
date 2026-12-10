@@ -52,7 +52,7 @@ const TimePickerRoot = (props: TimePickerProps) => {
     return (
       <Dialog open={open} onOpenChange={setOpen}>
         <Dialog.Trigger>{trigger}</Dialog.Trigger>
-        <Dialog.Content blur className="items-center gap-0 p-[32px]">
+        <Dialog.Content scrollable={false} blur className="items-center gap-0 p-[32px]">
           <Panel
             layout={layout}
             {...face}

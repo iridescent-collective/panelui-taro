@@ -3,6 +3,8 @@ import type { ComponentProps, ReactNode } from "react";
 
 export type SectionRailPlacement = "left" | "right";
 export type SectionRailAlign = "center" | "top" | "bottom";
+export type SectionRailEdges = Partial<Record<"top" | "right" | "bottom" | "left", number>>;
+
 export interface SectionRailProps extends ComponentProps<typeof View> {
   placement?: SectionRailPlacement;
   align?: SectionRailAlign;
@@ -15,6 +17,8 @@ export interface SectionRailProps extends ComponentProps<typeof View> {
   onOpenChange?: (open: boolean) => void;
   closeDelay?: number;
   offset?: number;
+  /** Distances in logical points from the containing view's edges. */
+  edges?: SectionRailEdges;
   children: ReactNode;
 }
 export interface SectionRailTriggerProps extends ComponentProps<typeof View> {

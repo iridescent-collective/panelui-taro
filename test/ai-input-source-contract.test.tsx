@@ -57,6 +57,28 @@ for (const [index, fixture] of fixtures.modes.entries()) {
     ).toBe(String(fixture.result.inert));
   });
 }
+it("passes a caller's keyboard adjustment setting to the native textarea", () => {
+  const { rerender } = render(
+    <PanelUIProvider>
+      <AIInput avoidKeyboard={false}>
+        <AIInput.Field placeholder="Prompt" adjustPosition />
+      </AIInput>
+    </PanelUIProvider>,
+  );
+  expect(screen.getByPlaceholderText("Prompt").getAttribute("data-taro-adjust-position")).toBe(
+    "true",
+  );
+  rerender(
+    <PanelUIProvider>
+      <AIInput avoidKeyboard={false}>
+        <AIInput.Field placeholder="Prompt" />
+      </AIInput>
+    </PanelUIProvider>,
+  );
+  expect(screen.getByPlaceholderText("Prompt").getAttribute("data-taro-adjust-position")).toBe(
+    "false",
+  );
+});
 it("uncontrolled field emits every keystroke and sends the original untrimmed prompt without clearing it", () => {
   const send = vi.fn();
   const change = vi.fn();

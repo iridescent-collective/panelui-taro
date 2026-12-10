@@ -68,6 +68,8 @@ export interface ScatterChartYAxisProps {
   className?: string;
 }
 export interface ScatterChartTooltipProps {
+  /** Milliseconds to hold before reading. Set 0 to read on contact. */
+  activateAfterLongPress?: number;
   showLabel?: boolean;
   formatX?: (value: number) => string;
   formatY?: (value: number, key: string) => string;

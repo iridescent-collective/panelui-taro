@@ -46,7 +46,7 @@ const model = (props: Partial<CandlestickChartProps>) => (
       <CandlestickChart.Candles />
       <CandlestickChart.XAxis />
       <CandlestickChart.YAxis />
-      <CandlestickChart.Tooltip />
+      <CandlestickChart.Tooltip activateAfterLongPress={0} />
       <Probe />
     </CandlestickChart>
   </PanelUIProvider>

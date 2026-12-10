@@ -77,14 +77,15 @@ const SectionRailPanel = ({
 };
 export const SectionRailContent = (props: SectionRailContentProps) => {
   const context = useSectionRail("SectionRail.Content");
-  const { open, close, placement, align } = context;
+  const { open, close, placement, align, anchor } = context;
   const reduced = usePanelReducedMotion();
   const present = usePresence(open, reduced ? 0 : 120);
-  const { insets } = useWindowMetrics();
+  const { width } = useWindowMetrics();
   useBackHandler(open, close);
-  if (!present) {
+  if (!present || !anchor) {
     return null;
   }
+  const sideOffset = placement === "right" ? width - anchor.left - anchor.width : anchor.left;
   let motion: string | undefined;
   if (!reduced) {
     motion = open
@@ -119,12 +120,11 @@ export const SectionRailContent = (props: SectionRailContentProps) => {
               placement === "right" ? "items-end" : "items-start"
             )}
             style={{
-              bottom: `${insets.bottom * 2}rpx`,
-              left: `${(insets.left + 12) * 2}rpx`,
+              [placement]: `${sideOffset * 2}rpx`,
               pointerEvents: "none",
               position: "absolute",
-              right: `${(insets.right + 12) * 2}rpx`,
-              top: `${insets.top * 2}rpx`,
+              top: `${anchor.top * 2}rpx`,
+              height: `${anchor.height * 2}rpx`,
             }}
           >
             <View style={{ pointerEvents: open ? "auto" : "none" }}>

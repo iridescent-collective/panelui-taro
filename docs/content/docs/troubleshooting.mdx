@@ -42,6 +42,8 @@ On `navigationStyle: "custom"` routes, use `<PageHeader navigation variant="page
 
 Avoid duplicate status-bar spacing or custom navigation on native-navigation routes. Measurements update on nextTick and window changes; invalid capsule reads reuse valid values for the same window. Overlays can share dimensions through `readPageHeaderNavigationMetrics()`. Safe-area layers retain card/page styling, navigation rows can grow, and headers without navigation retain their existing behavior.
 
+A custom navigation header can jump on first paint if a guessed placeholder is shorter than its title or actions. With `fixed` and `placeholder` enabled, PageHeader stays in flow and retries measurement until it can pin itself and reserve its measured height in one render. Automated checks cover the missing first measurement and later layout changes.
+
 ### Theme radii, opacity or interaction states look wrong
 
 Use `--panel-radius-*` for Fab, ImageViewer, chart tooltips, Sortable, StackCard and Tour instead of fixed radii. FileUpload muted fills multiply the theme color's alpha by the target opacity and retain pressed states; SectionProgress retains its selected background. MarkdownEditor and Tour controls retain explicit target dimensions. Check component classes, theme styles and production WXSS together.
@@ -50,6 +52,8 @@ Use `--panel-radius-*` for Fab, ImageViewer, chart tooltips, Sortable, StackCard
 
 | Symptom | Cause and remedy |
 | --- | --- |
+| An AI composer is covered by the keyboard | `AIInput.Field adjustPosition` now reaches the native textarea. The default is `false`. Set `avoidKeyboard={false}` on `AIInput` when the field should use WeChat's native adjustment instead of the library keyboard guard. |
+| OTP digits jump or disappear during editing | The native input keeps control of accepted keystrokes. `OtpInput` synchronizes the latest accepted or normalized value only when the native value differs. Automated tests cover input bursts and controlled rejections. Verify keyboard and SMS autofill behavior on a physical device. |
 | The hidden OTP editor appears on a device | `OtpInput` and `Input visuallyHidden` keep a 1px native editor outside visible cells, with transparent text and caret. Opacity alone cannot hide the focused native layer. Preserve a ref or `focus` trigger; hiding styles take precedence over caller styles. |
 | Textarea grows too tall | `detail.height` may include padding. With `autoGrow`, derive text height from `lineCount × lineHeight`, bounded by rows/maxRows, and allow shrinking after deletion. Content-size callbacks retain platform measurements. |
 | AIInput text is off center or its title blocks controls | Derive vertical padding from line count, line height and field height, use consistent line height and apply `pointer-events-none` to the absolute Sheet title decoration. |
@@ -109,3 +113,11 @@ These fixes concern demo compositions. Hosts still provide real uploads, recordi
 Camera measures localized labels to position the mode thumb and locks mode selection during recording. Zoom scale and selected stops track actual zoom. The shutter retains its full outer ring and stopped-recording disc, with permission messaging centered between camera controls.
 
 Regression tests live in the library's `test/` directory. Record documentation, automated, Developer Tools and device checks separately. A successful build does not establish device behavior: check fonts/themes, SMS autofill/keyboard, camera/microphone permissions and recording output on target devices. For Canvas, also check continuous updates, scrolling, overlays, background/foreground transitions, edges, memory and frame rate. Claims of eliminated iOS flicker or improved performance require device evidence.
+
+### A dialog footer is out of reach or a rail panel drifts
+
+Long dialogs keep direct `Dialog.Footer` children visible and measure the space above them to give the native WeChat scroll-view an explicit height. Flex shrinking alone can leave long content drawing past the panel. Use `scrollable={false}` if the body owns its scroll or drag gestures. SectionRail now bases its portal position on the measured rail. Set `edges` relative to the containing view if a floating header or safe area needs clearance.
+
+### A chart interrupts a swipe or a time wheel is hard to drag
+
+Chart readouts now wait for a 180 ms hold. A swipe that moves before the hold expires cancels the readout. Set `activateAfterLongPress={0}` to read on contact. A visible time wheel row or ruler tick can be tapped directly. These paths are covered by automated interaction checks. Physical-device and screen-reader acceptance are pending.

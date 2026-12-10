@@ -20,6 +20,18 @@ const walk = (dir, out = []) => {
       fs.unlinkSync(full);
       continue;
     }
+    if (entry.name.endsWith(".wxss")) {
+      const source = fs.readFileSync(full, "utf8");
+      // Cascade layers can emit an escaped ID to increase selector specificity.
+      // The WeChat compiler rejects the escape, so use a reserved plain ID.
+      const compatible = source.replaceAll(
+        /:not\(#(?:\\#)+\)/gu,
+        ":not(#__panelui_wxss_specificity__)"
+      );
+      if (compatible !== source) {
+        fs.writeFileSync(full, compatible);
+      }
+    }
     if (entry.name === "index.wxml") {
       out.push(full);
     }

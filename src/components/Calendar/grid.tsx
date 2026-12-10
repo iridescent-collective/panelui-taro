@@ -61,6 +61,7 @@ export const CalendarDay = ({
   const styles = dayVariants({
     disabled,
     fadedBand: disabled && inRange,
+    inRange,
     outside,
     selected,
     today: today && !selected,
@@ -85,7 +86,15 @@ export const CalendarDay = ({
       className={styles.cell({ className: "relative flex flex-col" })}
     >
       {bandStyle ? <View className={styles.band()} style={bandStyle} /> : null}
-      <View className={styles.disc({ className: "relative flex flex-col" })}>
+      <View
+        className={styles.disc({ className: "relative flex flex-col" })}
+        style={{
+          borderTopLeftRadius: `${DAY_RADIUS * 2}rpx`,
+          borderTopRightRadius: `${DAY_RADIUS * 2}rpx`,
+          borderBottomLeftRadius: `${DAY_RADIUS * 2}rpx`,
+          borderBottomRightRadius: `${DAY_RADIUS * 2}rpx`,
+        }}
+      >
         <Text className={styles.label()}>
           {calendarDayNumber(date, system, locale)}
         </Text>
@@ -135,7 +144,7 @@ export const CalendarGrid = ({
           {week.map((date, dayIndex) => {
             const outside = !isSameCalendarMonth(date, month, system, locale);
             if (outside && !showOutsideDays) {
-              return <View key={date.getTime()} className="h-[80px] flex-1" />;
+              return <View key={date.getTime()} className="h-[88px] flex-1" />;
             }
             const isStart = mode === "range" && isSameDay(date, range?.from);
             const isEnd = mode === "range" && isSameDay(date, range?.to);

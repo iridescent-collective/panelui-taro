@@ -101,7 +101,7 @@ const CaptionOptions = ({
   onTouchStart: () => void;
   onSelect: (index: number) => void;
 }) => {
-  const tick = useThemeToken("foreground");
+  const tick = useThemeToken("accent-foreground");
   // Initialize alongside popup measurement, before its entrance starts.
   useEffect(onContentReady, [onContentReady]);
   return (
@@ -135,7 +135,7 @@ const CaptionOptions = ({
                   : "active:bg-[var(--panel-accent)]"
               )}
             >
-              <Text size="sm" weight={selected ? "semibold" : "normal"}>
+              <Text size="sm" weight={selected ? "semibold" : "normal"} className={selected ? "text-[color:var(--panel-accent-foreground)]" : undefined}>
                 {option}
               </Text>
               {selected ? <CheckIcon size={16} color={tick} /> : null}

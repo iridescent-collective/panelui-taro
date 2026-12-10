@@ -1,4 +1,5 @@
 import { Canvas, View } from "@tarojs/components";
+import { CHART_READOUT_HOLD, useCanvasHold } from "../../primitives/use-canvas-hold";
 import { getWindowInfo } from "@tarojs/taro";
 import { useEffect, useId, useRef } from "react";
 
@@ -10,7 +11,7 @@ import { useChart } from "./context";
 import { scatterHit } from "./math";
 import type { ScatterChartTooltipProps } from "./types";
 
-const usePointer = (hitRadius: number) => {
+const usePointer = (hold: number, hitRadius: number) => {
   const chart = useChart("ScatterChart.Tooltip");
   const latest = useRef({ chart, hitRadius });
   latest.current = { chart, hitRadius };
@@ -22,17 +23,6 @@ const usePointer = (hitRadius: number) => {
     touch.current = null;
     latest.current.chart.setActivePoint(null);
   };
-  useEffect(() => {
-    clear();
-  }, [
-    chart.data,
-    chart.series,
-    chart.status,
-    chart.plot.width,
-    chart.plot.height,
-    chart.plot.left,
-    chart.plot.top,
-  ]);
   useEffect(() => clear, []);
   const resolve = (x: number, y: number) => {
     const contact = touch.current;
@@ -76,10 +66,26 @@ const usePointer = (hitRadius: number) => {
     }
     resolve(point.x, point.y);
   };
-  return { onTouchCancel: clear, onTouchEnd: clear, onTouchMove, onTouchStart };
+  const pointer = useCanvasHold(
+    { onTouchCancel: clear, onTouchEnd: clear, onTouchMove, onTouchStart },
+    hold
+  );
+  useEffect(() => {
+    pointer.onTouchCancel();
+  }, [
+    chart.data,
+    chart.series,
+    chart.status,
+    chart.plot.width,
+    chart.plot.height,
+    chart.plot.left,
+    chart.plot.top,
+  ]);
+  return pointer;
 };
 export const ScatterChartTooltip = Object.assign(
   ({
+    activateAfterLongPress = CHART_READOUT_HOLD,
     showLabel = true,
     formatX = compactNumber,
     formatY = compactNumber,
@@ -89,7 +95,7 @@ export const ScatterChartTooltip = Object.assign(
     const { activePoint, plot, series, xExtent, yExtent, status } = useChart(
       "ScatterChart.Tooltip"
     );
-    const pointer = usePointer(hitRadius);
+    const pointer = usePointer(activateAfterLongPress, hitRadius);
     const id = `panel-scatter-pointer-${useId().replaceAll(":", "")}`;
     if (status === "loading") {
       return null;
@@ -109,7 +115,6 @@ export const ScatterChartTooltip = Object.assign(
           id={id}
           type="2d"
           aria-hidden
-          disableScroll={series.length > 0}
           className="panel-scatter-pointer absolute inset-0 h-full w-full"
           {...pointer}
         />

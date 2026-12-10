@@ -1,5 +1,6 @@
 import { Canvas, View } from "@tarojs/components";
 
+import { CHART_READOUT_HOLD } from "../../primitives/use-canvas-hold";
 import { xOf } from "../../lib/chart";
 import { sortCopy } from "../../lib/sort-copy";
 import { cn } from "../../lib/utils";
@@ -10,7 +11,7 @@ import type { BumpChartTooltipProps } from "./types";
 import { useBumpPointer } from "./use-pointer";
 
 export const BumpChartTooltip = Object.assign(
-  ({ color, formatRank, formatX, className }: BumpChartTooltipProps) => {
+  ({ activateAfterLongPress = CHART_READOUT_HOLD, color, formatRank, formatX, className }: BumpChartTooltipProps) => {
     const {
       data,
       xDataKey,
@@ -21,7 +22,7 @@ export const BumpChartTooltip = Object.assign(
       activeIndexJS: index,
       status,
     } = useChart("BumpChart.Tooltip");
-    const pointer = useBumpPointer();
+    const pointer = useBumpPointer(activateAfterLongPress);
     const token = useThemeToken("foreground");
     const muted = useThemeToken("muted-foreground");
     const active = index >= 0 ? data[index] : null;
@@ -50,7 +51,6 @@ export const BumpChartTooltip = Object.assign(
         <Canvas
           type="2d"
           aria-hidden
-          disableScroll={data.length > 0}
           className="panel-bump-pointer absolute inset-0 h-full w-full"
           {...pointer}
         />

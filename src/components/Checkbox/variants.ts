@@ -59,7 +59,7 @@ export const checkboxVariants = tv({
     {
       variant: "card",
       checked: true,
-      class: { row: "border-[var(--panel-primary)] bg-[var(--panel-accent)]" },
+      class: { row: "border-[var(--panel-primary)] bg-[var(--panel-accent)]", label: "text-[color:var(--panel-accent-foreground)]" },
     },
   ],
   defaultVariants: {

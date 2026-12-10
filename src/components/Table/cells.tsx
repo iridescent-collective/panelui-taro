@@ -10,7 +10,7 @@ import { cn } from "../../lib/utils";
 import { AnimatedPressable } from "../../primitives/animated-pressable";
 import { useThemeToken } from "../../theme/use-theme";
 import { Text, textChildren } from "../primitives/Text";
-import { alignment, columnStyle, TableContext, useColumn } from "./context";
+import { alignment, columnStyle, TableContext, TableRowSelectedContext, useColumn } from "./context";
 import type {
   TableHeadProps,
   TableCellProps,
@@ -138,6 +138,7 @@ export const TableCell = forwardRef<ComponentRef<typeof View>, TableCellProps>(
     ref
   ) => {
     const { size } = useContext(TableContext);
+    const selected = useContext(TableRowSelectedContext);
     const column = useColumn({
       align: ownAlign,
       flex: ownFlex,
@@ -156,7 +157,7 @@ export const TableCell = forwardRef<ComponentRef<typeof View>, TableCellProps>(
         style={mergeStyle(columnStyle(column), style)}
       >
         {textChildren(children, (text) => (
-          <Text className={slots.cellLabel({ className: labelClassName })}>
+          <Text className={slots.cellLabel({ className: cn(selected && "text-[color:var(--panel-accent-foreground)]", labelClassName) })}>
             {text}
           </Text>
         ))}

@@ -8,20 +8,27 @@ export const comboboxPosition = (
   keyboardHeight: number,
   offset: number,
   flip: boolean,
-  contentWidth: ComboboxProps["contentWidth"]
+  contentWidth: ComboboxProps["contentWidth"],
+  screenWidth: number,
+  measuredWidth = anchor.width
 ): CSSProperties => {
   const below =
     screenHeight - keyboardHeight - (anchor.y + anchor.height) - offset;
-  let width: CSSProperties = { minWidth: `${anchor.width * 2}rpx` };
-  if (contentWidth === "field") {
-    width = { width: `${anchor.width * 2}rpx` };
-  }
-  if (typeof contentWidth === "number") {
-    width = { width: `${contentWidth * 2}rpx` };
-  }
+  const edge = 8;
+  const available = Math.max(0, screenWidth - edge * 2);
+  const minimum = Math.min(anchor.width, available);
+  const clampedWidth = Math.max(0, Math.min(
+    available,
+    typeof contentWidth === "number"
+      ? contentWidth
+      : contentWidth === "content" ? Math.max(minimum, measuredWidth) : anchor.width
+  ));
+  const left = Math.max(Math.min(anchor.x, screenWidth - edge - clampedWidth), Math.min(anchor.x, edge));
   return {
-    ...width,
-    left: `${anchor.x * 2}rpx`,
+    ...(contentWidth === "content"
+      ? { minWidth: `${minimum * 2}rpx`, maxWidth: `${available * 2}rpx` }
+      : { width: `${clampedWidth * 2}rpx` }),
+    left: `${left * 2}rpx`,
     ...(flip
       ? { bottom: `${(screenHeight - anchor.y + offset) * 2}rpx` }
       : { top: `${(anchor.y + anchor.height + offset) * 2}rpx` }),

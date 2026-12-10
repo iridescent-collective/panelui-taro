@@ -61,6 +61,8 @@ export interface CandlestickChartYAxisProps {
   className?: string;
 }
 export interface CandlestickChartTooltipProps {
+  /** Milliseconds to hold before reading. Set 0 to read on contact. */
+  activateAfterLongPress?: number;
   formatValue?: (
     value: number,
     field: "open" | "high" | "low" | "close"

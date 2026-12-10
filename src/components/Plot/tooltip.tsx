@@ -1,4 +1,5 @@
 import { Canvas, View } from "@tarojs/components";
+import { CHART_READOUT_HOLD } from "../../primitives/use-canvas-hold";
 import type { ReactNode } from "react";
 import { useId } from "react";
 
@@ -13,7 +14,7 @@ import type { PlotCursorProps, PlotDatum, PlotTooltipProps } from "./types";
 import { usePlotPointer } from "./use-pointer";
 
 export const PlotCursor = Object.assign(
-  ({ color, showLine = true }: PlotCursorProps) => {
+  ({ activateAfterLongPress = CHART_READOUT_HOLD, color, showLine = true }: PlotCursorProps) => {
     const {
       plot,
       data,
@@ -22,7 +23,7 @@ export const PlotCursor = Object.assign(
       activeIndexJS: index,
     } = usePlot("Plot.Cursor");
     const foreground = useThemeToken("foreground");
-    const pointer = usePlotPointer();
+    const pointer = usePlotPointer(activateAfterLongPress);
     const id = `panel-plot-${useId().replaceAll(":", "")}`;
     return status === "loading" ? null : (
       <View className="absolute inset-0">
@@ -30,7 +31,6 @@ export const PlotCursor = Object.assign(
           id={id}
           type="2d"
           aria-hidden
-          disableScroll={data.length > 1}
           className="panel-plot-pointer absolute inset-0 h-full w-full"
           {...pointer}
         />

@@ -63,7 +63,7 @@ export const itemVariants = tv({
     {
       variant: "card",
       selected: true,
-      class: { row: "border-[var(--panel-primary)] bg-[var(--panel-accent)]" },
+      class: { row: "border-[var(--panel-primary)] bg-[var(--panel-accent)]", label: "text-[color:var(--panel-accent-foreground)]" },
     },
     { variant: "card", horizontal: true, class: { row: "w-auto flex-1" } },
   ],

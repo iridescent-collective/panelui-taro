@@ -58,6 +58,24 @@ it("uses one real input and completes once until the value becomes partial again
   });
   expect(complete).toHaveBeenCalledTimes(2);
 });
+it("leaves accepted native keystrokes alone during an input burst", async () => {
+  const tree = render(
+    <OtpInput accessibilityLabel="Code" type="text" length={4} defaultValue="A" />,
+  );
+  const input = screen.getByLabelText<HTMLInputElement>("Code");
+  const setNativeValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set;
+  if (!setNativeValue) throw new Error("Missing native value setter");
+  const writes = vi.spyOn(input, "value", "set");
+  await act(async () => {
+    setNativeValue.call(input, "AB");
+    fireEvent.input(input);
+    setNativeValue.call(input, "ABC");
+    fireEvent.input(input);
+  });
+  expect(input.value).toBe("ABC");
+  expect(tree.container.textContent).toContain("ABC");
+  expect(writes).not.toHaveBeenCalled();
+});
 it("controlled refusals restore native value without remounting or firing external prop completion", async () => {
   const complete = vi.fn();
   const changed = vi.fn();
@@ -92,6 +110,9 @@ it("controlled refusals restore native value without remounting or firing extern
       />
     </PanelUIProvider>
   );
+  await act(async () => {
+    await Promise.resolve();
+  });
   expect(input.value).toBe("ABCD");
   expect(complete).not.toHaveBeenCalled();
 });

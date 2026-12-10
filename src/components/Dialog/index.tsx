@@ -1,4 +1,3 @@
-import { View } from "@tarojs/components";
 import {
   cloneElement,
   forwardRef,
@@ -9,7 +8,6 @@ import {
 } from "react";
 import type { ComponentRef } from "react";
 
-import { mergeStyle } from "../../lib/styles";
 import { cn } from "../../lib/utils";
 import { Text } from "../primitives/Text";
 import { DialogContent } from "./Content";
@@ -18,10 +16,9 @@ import type {
   DialogProps,
   DialogTriggerProps,
   DialogCloseProps,
-  DialogFooterProps,
   DialogTextProps,
 } from "./types";
-import { dialogFooterVariants } from "./variants";
+import { DialogFooter } from "./footer";
 
 export type {
   DialogProps,
@@ -85,34 +82,6 @@ const DialogDescription = forwardRef<
   ComponentRef<typeof Text>,
   DialogTextProps
 >((props, ref) => <Text ref={ref} size="sm" muted {...props} />);
-const DIALOG_PADDING = 20;
-const DialogFooter = ({
-  className,
-  variant,
-  style,
-  ...props
-}: DialogFooterProps) => (
-  <View
-    {...props}
-    className={dialogFooterVariants({ className, variant })}
-    style={
-      variant === "panel"
-        ? mergeStyle(
-            {
-              marginBottom: `${-DIALOG_PADDING * 2}rpx`,
-              marginLeft: `${-DIALOG_PADDING * 2}rpx`,
-              marginRight: `${-DIALOG_PADDING * 2}rpx`,
-              paddingBottom: "32rpx",
-              paddingLeft: `${DIALOG_PADDING * 2}rpx`,
-              paddingRight: `${DIALOG_PADDING * 2}rpx`,
-              paddingTop: "32rpx",
-            },
-            style
-          )
-        : style
-    }
-  />
-);
 export const Dialog = Object.assign(DialogRoot, {
   Close: createDialogAction(false),
   Content: DialogContent,

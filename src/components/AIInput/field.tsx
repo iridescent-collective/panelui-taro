@@ -54,7 +54,7 @@ export const AIInputField = ({
       focus={autoFocus ?? props.focus}
       disabled={disabled || editable === false}
       autoHeight={false}
-      adjustPosition={false}
+      adjustPosition={props.adjustPosition ?? false}
       placeholder={placeholder}
       placeholderStyle={`color:${placeholderColor};`}
       onInput={(event) => {

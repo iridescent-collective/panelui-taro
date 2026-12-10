@@ -41,12 +41,12 @@ it.each(["bump", "mirror"] as const)(
         {kind === "bump" ? (
           <BumpChart data={data}>
             <BumpChart.Line dataKey="value" />
-            <BumpChart.Tooltip className="theme-contract-card" />
+            <BumpChart.Tooltip activateAfterLongPress={0} className="theme-contract-card" />
           </BumpChart>
         ) : (
           <MirrorAreaChart data={data}>
             <MirrorAreaChart.Area dataKey="value" />
-            <MirrorAreaChart.Tooltip className="theme-contract-card" />
+            <MirrorAreaChart.Tooltip activateAfterLongPress={0} className="theme-contract-card" />
           </MirrorAreaChart>
         )}
       </PanelUIProvider>
@@ -79,7 +79,7 @@ it("isolates live readout and tip badge theme and dimensions", async () => {
   rerender(
     <PanelUIProvider reducedMotion>
       <LiveLineChart data={[{ time: now, value: 12 }]}>
-        <LiveLineChart.Tooltip className="theme-contract-card" />
+        <LiveLineChart.Tooltip activateAfterLongPress={0} className="theme-contract-card" />
       </LiveLineChart>
     </PanelUIProvider>
   );

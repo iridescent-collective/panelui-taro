@@ -110,6 +110,8 @@ export interface PlotYAxisProps {
   className?: string;
 }
 export interface PlotCursorProps {
+  /** Milliseconds to hold before reading. Set 0 to read on contact. */
+  activateAfterLongPress?: number;
   color?: string;
   showLine?: boolean;
 }

@@ -98,7 +98,7 @@ const model = (
       <LineChart.Skeleton />
       <LineChart.XAxis />
       <LineChart.YAxis />
-      <LineChart.Tooltip />
+      <LineChart.Tooltip activateAfterLongPress={0} />
       <Probe />
     </LineChart>
   </PanelUIProvider>

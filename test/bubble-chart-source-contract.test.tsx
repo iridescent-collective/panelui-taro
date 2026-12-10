@@ -51,7 +51,7 @@ const model = (props: Partial<BubbleChartProps>, onFit = vi.fn()) => (
       <BubbleChart.Skeleton />
       <BubbleChart.XAxis label="Efficiency" />
       <BubbleChart.YAxis label="Performance" />
-      <BubbleChart.Tooltip />
+      <BubbleChart.Tooltip activateAfterLongPress={0} />
       <BubbleChart.Legend />
       <Probe />
     </BubbleChart>

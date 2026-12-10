@@ -130,11 +130,13 @@ export const RulerFace = ({
                   return (
                     <View
                       key={at}
+                      onClick={() => scrolling.pick(at)}
+                      aria-hidden
                       style={{
                         flexShrink: 0,
                         width: `${scrolling.pixelSpacing}px`,
                       }}
-                      className="flex flex-col items-center justify-center"
+                      className="flex h-full flex-col items-center justify-center"
                     >
                       <View
                         className={cn(

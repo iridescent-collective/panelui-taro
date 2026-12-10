@@ -1,5 +1,6 @@
 import { Canvas, View } from "@tarojs/components";
 
+import { CHART_READOUT_HOLD } from "../../primitives/use-canvas-hold";
 import { useElementLayout } from "../../hooks/use-element-layout";
 import { compactNumber } from "../../lib/chart";
 import { cn } from "../../lib/utils";
@@ -12,7 +13,7 @@ import type { WaterfallChartTooltipProps } from "./types";
 
 const LABEL_WIDTH = 148;
 export const WaterfallChartTooltip = Object.assign(
-  ({ formatValue, formatTotal, className }: WaterfallChartTooltipProps) => {
+  ({ activateAfterLongPress = CHART_READOUT_HOLD, formatValue, formatTotal, className }: WaterfallChartTooltipProps) => {
     const {
       plot,
       status,
@@ -20,7 +21,7 @@ export const WaterfallChartTooltip = Object.assign(
     } = useChart("WaterfallChart.Tooltip");
     const { orientation, steps: data, colors } = useWaterfallSettings();
     const horizontal = orientation === "horizontal";
-    const pointer = useChartPointer((x, y) => {
+    const pointer = useChartPointer(activateAfterLongPress, (x, y) => {
       if (!data.length) {
         return -1;
       }
@@ -75,7 +76,6 @@ export const WaterfallChartTooltip = Object.assign(
         <Canvas
           type="2d"
           aria-hidden
-          disableScroll={data.length > 0}
           className="panel-waterfall-pointer absolute inset-0 h-full w-full"
           {...pointer}
         />

@@ -69,6 +69,8 @@ export interface PyramidChartYAxisProps {
   className?: string;
 }
 export interface PyramidChartTooltipProps {
+  /** Milliseconds to hold before reading. Set 0 to read on contact. */
+  activateAfterLongPress?: number;
   formatValue?: (value: number, key: string) => string;
   formatX?: (datum: PyramidChartDatum) => string;
   className?: string;

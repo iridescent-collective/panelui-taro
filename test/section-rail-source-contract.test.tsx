@@ -174,11 +174,12 @@ it("unreachable jumps expire after the source 900ms backstop", async () => {
     vi.useRealTimers();
   }
 });
-it("RTL indentation uses the reading edge and root custom offset does not change the source panel offset", async () => {
+it("opens against the measured physical edge in RTL, with container-relative edges", async () => {
+  setElementMeasurement("offset-rail", { height: 400, left: 55, top: 36, width: 40 });
   render(
     <PanelUIProvider reducedMotion>
       <Direction dir="rtl">
-        <Rail defaultOpen placement="left" align="bottom" offset={40} />
+        <Rail id="offset-rail" defaultOpen placement="left" align="bottom" offset={40} edges={{ left: 15, top: 20, bottom: 25 }} />
       </Direction>
     </PanelUIProvider>
   );
@@ -189,7 +190,13 @@ it("RTL indentation uses the reading edge and root custom offset does not change
     '"minWidth":"368rpx"'
   );
   const floating = screen.getByRole("menu").parentElement?.parentElement;
-  expect(readTaroStyle(floating)).toContain('"left":"24rpx"');
+  expect(readTaroStyle(floating)).toContain('"left":"110rpx"');
+  expect(readTaroStyle(floating)).toContain('"top":"72rpx"');
+  expect(readTaroStyle(floating)).toContain('"height":"800rpx"');
+  const rail = readTaroStyle(document.querySelector("#offset-rail"));
+  expect(rail).toContain('"left":"110rpx"');
+  expect(rail).toContain('"top":"40rpx"');
+  expect(rail).toContain('"bottom":"50rpx"');
   expect(floating?.className).toContain("justify-end");
 });
 it("custom root geometry still preserves the source box-none touch behavior", async () => {
@@ -204,7 +211,7 @@ it("custom root geometry still preserves the source box-none touch behavior", as
   );
   expect(style.pointerEvents).toBe("none");
   expect(style.width).toBe("100rpx");
-  expect(style.top).toBeUndefined();
+  expect(style.top).toBe("0rpx");
 });
 it("changing only the public panel style remeasures wrapped menu content", async () => {
   const items = (

@@ -115,7 +115,6 @@ const PageHeaderRoot = forwardRef<
       <PageHeaderNavigationLayout
         fixed={fixed}
         placeholder={placeholder}
-        fallbackHeight={statusBarHeight + (metrics?.navRowHeight ?? 0)}
       >
         {header}
       </PageHeaderNavigationLayout>

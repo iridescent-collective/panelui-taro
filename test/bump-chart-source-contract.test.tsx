@@ -47,7 +47,7 @@ const model = (props: Partial<BumpChartProps>, color = "#a00000") => (
       <BumpChart.YAxis />
       <BumpChart.Labels />
       <BumpChart.Skeleton />
-      <BumpChart.Tooltip />
+      <BumpChart.Tooltip activateAfterLongPress={0} />
       <Probe />
     </BumpChart>
   </PanelUIProvider>

@@ -30,6 +30,10 @@ export const useOtp = (
     }
   }, [props.focus]);
   const native = useRef<ComponentRef<typeof NativeInput> | null>(null);
+  const initialNativeValue = useRef(value);
+  const nativeValue = useRef(value);
+  const inputRevision = useRef(0);
+  const [committedInputRevision, setCommittedInputRevision] = useState(0);
   const completed = useRef(false);
   const owner = useRef({ blocked, value });
   owner.current = { blocked, value };
@@ -43,13 +47,33 @@ export const useOtp = (
   useEffect(() => {
     completed.current = value.length === length;
   }, [value.length, length]);
+  useEffect(() => {
+    nextTick(() => {
+      const acceptedValue = owner.current.value;
+      // A newer native event must finish rendering before we can correct it.
+      if (
+        mounted.current &&
+        committedInputRevision === inputRevision.current &&
+        acceptedValue !== nativeValue.current
+      ) {
+        nativeValue.current = acceptedValue;
+        restoreTextValue(native.current, acceptedValue);
+      }
+    });
+  }, [committedInputRevision, value]);
   useImperativeHandle(
     ref,
     () => ({
       blur: () => setFocusRequested(false),
       clear: () => {
         setInternal("");
-        restoreTextValue(native.current, controlled ? value : "");
+        inputRevision.current += 1;
+        setCommittedInputRevision(inputRevision.current);
+        const next = controlled ? value : "";
+        if (next !== nativeValue.current) {
+          nativeValue.current = next;
+          restoreTextValue(native.current, next);
+        }
       },
       focus: () => {
         if (!owner.current.blocked) {
@@ -63,6 +87,9 @@ export const useOtp = (
   const onInput: NonNullable<ComponentProps<typeof NativeInput>["onInput"]> = (
     event
   ) => {
+    nativeValue.current = event.detail.value;
+    inputRevision.current += 1;
+    setCommittedInputRevision(inputRevision.current);
     if (!blocked) {
       const next = sanitizeOtp(event.detail.value, length, type);
       if (!controlled) {
@@ -79,11 +106,6 @@ export const useOtp = (
         completed.current = false;
       }
     }
-    nextTick(() => {
-      if (mounted.current) {
-        restoreTextValue(native.current, owner.current.value);
-      }
-    });
   };
   const onFocus: NonNullable<ComponentProps<typeof NativeInput>["onFocus"]> = (
     event
@@ -110,6 +132,7 @@ export const useOtp = (
     },
     focusRequested,
     focused,
+    initialNativeValue: initialNativeValue.current,
     native,
     onBlur,
     onFocus,

@@ -63,6 +63,7 @@ const SheetLayer = ({
   const [surface] = useState(() => new SheetSurfaceStore());
   const layout = useElementLayout(false, undefined, id);
   const close = () => setOpen(false);
+  const backdropActive = dismissible && open;
   const drag = useSheetDrag({
     close,
     dismissible,
@@ -100,13 +101,11 @@ const SheetLayer = ({
         <Scrim blur={blur} />
         <View
           className="absolute inset-0"
-          aria-label="Close sheet"
-          aria-disabled={!dismissible || !open}
-          onClick={() => {
-            if (dismissible && open) {
-              close();
-            }
-          }}
+          role={backdropActive ? "button" : undefined}
+          aria-role={backdropActive ? "button" : undefined}
+          aria-label={backdropActive ? "Close sheet" : undefined}
+          aria-hidden={!backdropActive}
+          onClick={backdropActive ? close : undefined}
         />
       </View>
       <View

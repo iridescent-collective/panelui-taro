@@ -168,6 +168,27 @@ export const useSnap = (
     touching.current = true;
     moving.current = true;
   }, [cancel, scrolling.cancel]);
+  const pick = useCallback((next: number) => {
+    const settings = latest.current;
+    const hasScrolled = Math.abs(signal.value - resting.current * settings.spacing) > 2;
+    if (
+      settings.disabled || touching.current || (moving.current && hasScrolled) ||
+      next === settings.index || next < 0 || next >= settings.count
+    ) {
+      return;
+    }
+    cancel();
+    moving.current = false;
+    const request = ++revision.current;
+    settings.onIndexChange(next);
+    void selectionTick();
+    nextTick(() => {
+      if (mounted.current && !moving.current && revision.current === request) {
+        snap(latest.current.index);
+      }
+    });
+  }, [cancel, signal, snap]);
+
   const adjust = useCallback(async () => {
     const initial = latest.current;
     if (initial.disabled) {
@@ -208,6 +229,7 @@ export const useSnap = (
     adjust,
     finish,
     onScroll,
+    pick,
     pixelScale,
     pixelSpacing,
     id: scrolling.id,

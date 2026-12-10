@@ -105,6 +105,8 @@ export interface BubbleChartYAxisProps {
   className?: string;
 }
 export interface BubbleChartTooltipProps {
+  /** Milliseconds to hold before reading. Set 0 to read on contact. */
+  activateAfterLongPress?: number;
   showLabel?: boolean;
   formatX?: (value: number) => string;
   formatY?: (value: number) => string;

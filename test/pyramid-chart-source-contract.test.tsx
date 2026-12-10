@@ -40,7 +40,7 @@ const model = (props: Partial<PyramidChartProps>) => (
       <PyramidChart.Skeleton />
       <PyramidChart.XAxis />
       <PyramidChart.YAxis />
-      <PyramidChart.Tooltip />
+      <PyramidChart.Tooltip activateAfterLongPress={0} />
       <Probe />
     </PyramidChart>
   </PanelUIProvider>

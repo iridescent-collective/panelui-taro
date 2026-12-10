@@ -1,3 +1,5 @@
+import { WeekHoursGrid } from "panelui-taro/week-hours-grid";
+import { WeekStrip } from "panelui-taro/week-strip";
 import { View, Text } from "@tarojs/components";
 import { Button } from "panelui-taro/button";
 import { Card } from "panelui-taro/card";
@@ -27,6 +29,9 @@ export const ConsumerCheck = () => {
   const { theme, setTheme } = useTheme();
   return (
     <View className="flex flex-col gap-6 p-6">
+      <WeekStrip week={new Date(2026, 11, 7)} weekStartsOn={1} />
+      <WeekHoursGrid rows={[{ key: "mon", label: "Mon", blocks: [{ start: 9, end: 17 }] }]} />
+
       <Card>
         <Card.Header>
           <Card.Title>Installed from tarball</Card.Title>

@@ -1,4 +1,4 @@
-import type { BottomSheetProps } from "./types";
+import type { BottomSheetProps, BottomSheetSize } from "./types";
 
 const DETENT_FRACTION = { full: 0.9, half: 0.5 };
 const SIZE_FRACTION = { full: 0.94, half: 0.5 };
@@ -14,22 +14,30 @@ export const bottomSheetDetentHeight = (
     return "fraction" in first ? height * first.fraction : first.height;
   }
 };
+function sizeTarget(size: BottomSheetSize, height: number): number | undefined {
+  if (size === "auto") return undefined;
+  if (size === "half" || size === "full") return height * SIZE_FRACTION[size];
+  const target = typeof size === "number" ? size : (height * Number(size.slice(0, -1))) / 100;
+  return Number.isFinite(target) && target > 0 ? target : undefined;
+}
+
 export const sheetGeometry = (
   height: number,
   insets: { top: number; bottom: number },
   platform: string,
   detached: boolean,
-  size: "auto" | "half" | "full"
+  size: BottomSheetSize
 ) => {
   const detachedGap =
     platform === "android" ? Math.max(insets.bottom + 12, 24) : 24;
   const gap = detached ? detachedGap : 0;
   const cap = Math.max(0, height - insets.top - (detached ? gap : 8));
+  const target = sizeTarget(size, height);
   return {
     cap,
     gap,
     height:
-      size === "auto" ? undefined : Math.min(height * SIZE_FRACTION[size], cap),
+      target === undefined ? undefined : Math.min(target, cap),
     paddingBottom: detached ? 16 : Math.max(insets.bottom, 16),
   };
 };

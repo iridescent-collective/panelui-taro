@@ -44,7 +44,7 @@ const model = (props: Partial<ScatterChartProps>) => (
       <ScatterChart.Skeleton />
       <ScatterChart.XAxis />
       <ScatterChart.YAxis />
-      <ScatterChart.Tooltip />
+      <ScatterChart.Tooltip activateAfterLongPress={0} />
       <Probe />
     </ScatterChart>
   </PanelUIProvider>

@@ -66,6 +66,8 @@ export interface LineChartYAxisProps {
   className?: string;
 }
 export interface LineChartTooltipProps {
+  /** Milliseconds to hold before reading. Set 0 to read on contact. */
+  activateAfterLongPress?: number;
   color?: string;
   showLabel?: boolean;
   formatValue?: (value: number, key: string) => string;

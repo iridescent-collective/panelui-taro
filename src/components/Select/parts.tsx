@@ -18,7 +18,7 @@ export const SelectItem = ({
 }: SelectItemProps) => {
   const context = useSelectContext();
   const selected = context.value === value;
-  const iconColor = useThemeToken("muted-foreground");
+  const iconColor = useThemeToken("accent-foreground");
   const slots = selectVariants({ itemDisabled: Boolean(disabled), selected });
   return (
     <AnimatedPressable

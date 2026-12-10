@@ -1,5 +1,6 @@
 import { Canvas, View } from "@tarojs/components";
 
+import { CHART_READOUT_HOLD } from "../../primitives/use-canvas-hold";
 import { useElementLayout } from "../../hooks/use-element-layout";
 import { compactNumber } from "../../lib/chart";
 import { cn } from "../../lib/utils";
@@ -10,7 +11,7 @@ import type { PyramidChartTooltipProps } from "./types";
 
 const LABEL_WIDTH = 132;
 export const PyramidChartTooltip = Object.assign(
-  ({ formatValue, formatX, className }: PyramidChartTooltipProps) => {
+  ({ activateAfterLongPress = CHART_READOUT_HOLD, formatValue, formatX, className }: PyramidChartTooltipProps) => {
     const {
       data,
       xDataKey,
@@ -20,7 +21,7 @@ export const PyramidChartTooltip = Object.assign(
       activeIndexJS: index,
     } = useChart("PyramidChart.Tooltip");
 
-    const pointer = useChartPointer((_x, y) => {
+    const pointer = useChartPointer(activateAfterLongPress, (_x, y) => {
       if (!data.length) {
         return -1;
       }
@@ -53,7 +54,6 @@ export const PyramidChartTooltip = Object.assign(
         <Canvas
           type="2d"
           aria-hidden
-          disableScroll={data.length > 0}
           className="panel-pyramid-pointer absolute inset-0 h-full w-full"
           {...pointer}
         />

@@ -10,14 +10,15 @@ This package ports `panelui-native`. The upstream Web collection, `panelui-web`,
 
 | Item | Current state |
 | --- | --- |
-| Package version / aligned Native version | `1.0.0` |
+| Package version / Native release used for the latest sync | `1.7.1` |
 | Source coverage baseline | Native `0.112.0`, 140 modules, including FileUpload |
 | Pinned source commit | `3812a4509eb8b935b14a4f8f173a82d603030491` |
 | Later fixes and additions | Press opacity, overlay exit interaction, ImageViewer thumbnail remeasurement and rapid reopen behavior; Tabs color overrides and Checkbox content/node labels/hitSlop through Native 0.116.0 |
+| Native 1.7.1 sync | WeekStrip, WeekHoursGrid, chart hold gestures, dialog scrolling, and overlay and theme fixes |
 | Native 1.0.0 additions | Public icon/createIcon factory and IconDefaults; Taro ViewRef, TextRef, TextInputRef and ScrollViewRef subpath |
 | Completed additions | Camera and ImageViewer RTL; responsive, scroll-section and skeleton hooks; Glass fallback and primitive subpaths |
 
-The package version identifies the upstream release used for alignment. It does not imply complete Native 1.0.0 coverage. See the [source inventory](./source-manifest.json) for baseline implementation and acceptance status, and [sync notes](./UPSTREAM-SYNC.md) for later source commits and hashes.
+The package version identifies the upstream release used for alignment. See the [source inventory](./source-manifest.json) for baseline implementation and acceptance status, and [sync notes](./UPSTREAM-SYNC.md) for later source commits and hashes.
 
 The upstream project is [panel-ui/PanelUI](https://github.com/panel-ui/PanelUI). Native installation instructions and platform guarantees require adaptation for Taro.
 

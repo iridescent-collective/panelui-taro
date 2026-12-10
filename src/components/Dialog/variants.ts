@@ -1,7 +1,7 @@
 import { tv } from "../../lib/variants";
 
 export const dialogFooterVariants = tv({
-  base: "flex flex-row items-center justify-end gap-[16px]",
+  base: "flex flex-row shrink-0 flex-wrap items-center justify-end gap-[16px]",
   variants: {
     variant: {
       plain: "mt-[32px]",

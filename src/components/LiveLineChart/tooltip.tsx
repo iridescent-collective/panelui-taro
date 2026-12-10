@@ -1,5 +1,6 @@
 import { Canvas, View } from "@tarojs/components";
 
+import { CHART_READOUT_HOLD } from "../../primitives/use-canvas-hold";
 import { compactNumber, yOf } from "../../lib/chart";
 import { cn } from "../../lib/utils";
 import { Text } from "../primitives/Text";
@@ -9,12 +10,12 @@ import type { LiveLineChartTooltipProps } from "./types";
 import { useLivePointer } from "./use-pointer";
 
 export const LiveLineChartTooltip = Object.assign(
-  ({ formatValue = compactNumber, className }: LiveLineChartTooltipProps) => {
+  ({ activateAfterLongPress = CHART_READOUT_HOLD, formatValue = compactNumber, className }: LiveLineChartTooltipProps) => {
     const { plot, windowMs, activePoint, status, color } = useChart(
       "LiveLineChart.Tooltip"
     );
     const frame = useLiveFrame();
-    const pointer = useLivePointer();
+    const pointer = useLivePointer(activateAfterLongPress);
     if (status === "loading") {
       return null;
     }
@@ -34,7 +35,6 @@ export const LiveLineChartTooltip = Object.assign(
         <Canvas
           type="2d"
           aria-hidden
-          disableScroll
           className="panel-live-pointer absolute inset-0 h-full w-full"
           {...pointer}
         />

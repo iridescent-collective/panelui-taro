@@ -21,8 +21,10 @@ export interface BottomSheetContentProps extends ComponentProps<typeof View> {
   showGrabber?: boolean;
   detached?: boolean;
   blur?: boolean;
-  size?: "auto" | "half" | "full";
+  size?: "auto" | "half" | "full" | number | `${number}%`;
 }
+export type BottomSheetSize = NonNullable<BottomSheetContentProps["size"]>;
+
 export interface BottomSheetHeaderProps extends ComponentProps<typeof View> {
   title?: ReactNode;
   description?: ReactNode;

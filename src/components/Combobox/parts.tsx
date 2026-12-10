@@ -19,7 +19,7 @@ export const ComboboxItem = ({
   const context = useComboboxContext();
   const selected = context.values.includes(value);
   const slots = comboboxVariants({ itemDisabled: Boolean(disabled), selected });
-  const tint = useThemeToken("muted-foreground");
+  const tint = useThemeToken("accent-foreground");
   return (
     <AnimatedPressable
       accessibilityRole="menuitem"

@@ -66,7 +66,7 @@ const model = (
       <MirrorAreaChart.Skeleton />
       <MirrorAreaChart.XAxis />
       <MirrorAreaChart.YAxis />
-      <MirrorAreaChart.Tooltip />
+      <MirrorAreaChart.Tooltip activateAfterLongPress={0} />
       <Probe />
     </MirrorAreaChart>
   </PanelUIProvider>
@@ -181,7 +181,7 @@ it("clamps source split to .1/.9 and places dot on bottom when no top series exi
     <PanelUIProvider reducedMotion>
       <MirrorAreaChart data={DATA} split={2} compact>
         <MirrorAreaChart.Area dataKey="share" side="bottom" />
-        <MirrorAreaChart.Tooltip />
+        <MirrorAreaChart.Tooltip activateAfterLongPress={0} />
         <Probe />
       </MirrorAreaChart>
     </PanelUIProvider>

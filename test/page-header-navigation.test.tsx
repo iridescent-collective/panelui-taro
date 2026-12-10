@@ -53,7 +53,8 @@ const header = (fixed = true) => (
     </PageHeader.Row>
   </PageHeader>
 );
-it("reserves status bar, capsule and a physical-pixel fixed placeholder", () => {
+it("reserves status bar, capsule and a measured fixed placeholder", async () => {
+  setElementMeasurement("navigation-geometry", { top: 0, left: 0, width: 390, height: 104 });
   render(header());
   expect(
     readTaroStyle(document.querySelector(".panel-page-header-status-bar"))
@@ -63,29 +64,28 @@ it("reserves status bar, capsule and a physical-pixel fixed placeholder", () => 
       document.querySelector(".panel-page-header-navigation-content")
     )
   ).toContain('"paddingRight":"102px"');
-  expect(
-    readTaroStyle(document.querySelector(".panel-page-header-placeholder"))
-  ).toContain('"height":"87px"');
+  expect(document.querySelector(".panel-page-header-placeholder")).toBeNull();
+  await act(async () => state.ticks.splice(0).forEach((fn) => fn()));
   expect(readTaroStyle(screen.getByTestId("row"))).toContain(
     '"minHeight":"40px"'
   );
   expect(
     readTaroStyle(document.querySelector(".panel-page-header-placeholder"))
-  ).toContain('"height":"87px"');
+  ).toContain('"height":"200rpx"');
 });
 it("retries incomplete launch metrics and updates after window resize", () => {
   state.menu = { top: 0, bottom: 0, left: 0, width: 0, height: 0 };
   const tree = render(header());
-  expect(
-    readTaroStyle(document.querySelector(".panel-page-header-placeholder"))
-  ).toContain('"height":"91px"');
+  expect(readTaroStyle(screen.getByTestId("row"))).toContain(
+    '"minHeight":"44px"'
+  );
   act(() => {
     state.menu = { top: 51, bottom: 83, left: 296, width: 87, height: 32 };
     state.ticks.splice(0).forEach((fn) => fn());
   });
-  expect(
-    readTaroStyle(document.querySelector(".panel-page-header-placeholder"))
-  ).toContain('"height":"87px"');
+  expect(readTaroStyle(screen.getByTestId("row"))).toContain(
+    '"minHeight":"40px"'
+  );
   act(() => {
     state.width = 430;
     state.menu.left = 336;
@@ -133,14 +133,14 @@ it("retains complete geometry during a transient invalid capsule measurement", (
     state.menu = { top: 0, bottom: 0, left: 0, width: 0, height: 0 };
     state.ticks.splice(0).forEach((fn) => fn());
   });
-  expect(
-    readTaroStyle(document.querySelector(".panel-page-header-placeholder"))
-  ).toContain('"height":"87px"');
+  expect(readTaroStyle(screen.getByTestId("row"))).toContain(
+    '"minHeight":"40px"'
+  );
   act(() => {
     state.width = 430;
     state.resize?.();
   });
-  expect(
-    readTaroStyle(document.querySelector(".panel-page-header-placeholder"))
-  ).toContain('"height":"91px"');
+  expect(readTaroStyle(screen.getByTestId("row"))).toContain(
+    '"minHeight":"44px"'
+  );
 });

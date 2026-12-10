@@ -15,6 +15,7 @@ export const TableContext = createContext<{
   striped: boolean;
   columns?: TableColumn[];
 }>({ size: "default", striped: false });
+export const TableRowSelectedContext = createContext(false);
 const TableColumnContext = createContext(-1);
 export const TableRowContext = createContext<{
   section: TableSection;

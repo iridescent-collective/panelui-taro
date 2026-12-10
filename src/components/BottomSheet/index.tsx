@@ -19,6 +19,7 @@ export type {
   BottomSheetProps,
   BottomSheetTriggerProps,
   BottomSheetContentProps,
+  BottomSheetSize,
   BottomSheetHeaderProps,
   BottomSheetBodyProps,
   BottomSheetFooterProps,

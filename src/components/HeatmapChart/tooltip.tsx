@@ -1,138 +1,44 @@
 import { Canvas, View } from "@tarojs/components";
 import { getWindowInfo } from "@tarojs/taro";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef } from "react";
 
 import { cn } from "../../lib/utils";
 import { readCanvasPoints } from "../../primitives/canvas-touch";
+import { useCanvasHold } from "../../primitives/use-canvas-hold";
 import { Text } from "../primitives/Text";
 import { DEFAULT_HOLD, TOOLTIP_HEIGHT } from "./constants";
 import { useHeatmap } from "./context";
 import { defaultTooltipLabel, heatmapHit } from "./math";
 import type { HeatmapTooltipProps } from "./types";
 
-interface Contact {
-  identifier: number;
-  scale: number;
-  x: number;
-  y: number;
-  startX: number;
-  startY: number;
-  active: boolean;
-}
 const useHeldPointer = (hold: number) => {
   const chart = useHeatmap("HeatmapChart pointer");
-  const latest = useRef(chart);
-  latest.current = chart;
-  const contact = useRef<Contact | null>(null);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [reading, setReading] = useState(false);
-  const finish = () => {
-    if (timer.current !== null) {
-      clearTimeout(timer.current);
-      timer.current = null;
-    }
-    const active = contact.current?.active ?? false;
-    contact.current = null;
-    setReading(false);
-    if (active) {
-      latest.current.setActiveCell(null);
-    }
-  };
-  const resolve = () => {
-    const touch = contact.current;
-    if (!touch?.active) {
+  const scale = useRef(1);
+  const resolve = (event: unknown) => {
+    const [point] = readCanvasPoints(event);
+    if (!point) {
       return;
     }
-    const cell = heatmapHit(
-      touch.x * touch.scale,
-      touch.y * touch.scale,
-      latest.current.grid
-    );
+    const cell = heatmapHit(point.x * scale.current, point.y * scale.current, chart.grid);
     if (cell) {
-      latest.current.setActiveCell(
-        latest.current.cellAt(cell.column, cell.row)
-      );
+      chart.setActiveCell(chart.cellAt(cell.column, cell.row));
     }
   };
-  const activate = () => {
-    const touch = contact.current;
-    if (!touch) {
-      return;
-    }
-    timer.current = null;
-    touch.active = true;
-    setReading(true);
-    resolve();
-  };
-  useEffect(() => {
-    finish();
-  }, [
-    chart.data,
-    chart.grid.size,
-    chart.grid.gap,
-    chart.grid.columns,
-    chart.grid.rows,
-    hold,
-  ]);
-  useEffect(
-    () => () => {
-      if (timer.current !== null) {
-        clearTimeout(timer.current);
-      }
-      contact.current = null;
+  const clear = () => chart.setActiveCell(null);
+  const pointer = useCanvasHold({
+    onTouchStart: (event) => {
+      scale.current = 375 / getWindowInfo().windowWidth;
+      resolve(event);
     },
-    []
-  );
-  const onTouchStart = (event: unknown) => {
-    finish();
-    const [point, extra] = readCanvasPoints(event);
-    if (!point || extra) {
-      return;
-    }
-    contact.current = {
-      active: false,
-      identifier: point.identifier,
-      scale: 375 / getWindowInfo().windowWidth,
-      startX: point.x,
-      startY: point.y,
-      x: point.x,
-      y: point.y,
-    };
-    if (hold <= 0) {
-      activate();
-    } else {
-      timer.current = setTimeout(activate, hold);
-    }
-  };
-  const onTouchMove = (event: unknown) => {
-    const touch = contact.current;
-    if (!touch) {
-      return;
-    }
-    const [point, extra] = readCanvasPoints(event);
-    if (!point || extra || point.identifier !== touch.identifier) {
-      finish();
-      return;
-    }
-    touch.x = point.x;
-    touch.y = point.y;
-    if (
-      !touch.active &&
-      Math.hypot(point.x - touch.startX, point.y - touch.startY) * touch.scale >
-        10
-    ) {
-      finish();
-      return;
-    }
-    resolve();
-  };
-  return {
-    onTouchCancel: finish,
-    onTouchEnd: finish,
-    onTouchMove,
-    onTouchStart,
-    reading,
-  };
+    onTouchMove: resolve,
+    onTouchCancel: clear,
+    onTouchEnd: clear,
+  }, hold);
+
+  useEffect(() => {
+    pointer.onTouchCancel();
+  }, [chart.data, chart.grid.size, chart.grid.gap, chart.grid.columns, chart.grid.rows]);
+  return pointer;
 };
 export const HeatmapTooltip = Object.assign(
   ({
@@ -141,7 +47,7 @@ export const HeatmapTooltip = Object.assign(
     activateAfterLongPress = DEFAULT_HOLD,
   }: HeatmapTooltipProps) => {
     const { grid, activeCell } = useHeatmap("HeatmapChart.Tooltip");
-    const { reading, ...pointer } = useHeldPointer(activateAfterLongPress);
+    const pointer = useHeldPointer(activateAfterLongPress);
     const id = `panel-heatmap-touch-${useId().replaceAll(":", "")}`;
     const step = grid.size + grid.gap;
     let label: string | null = null;
@@ -165,7 +71,6 @@ export const HeatmapTooltip = Object.assign(
           id={id}
           type="2d"
           aria-hidden
-          disableScroll={reading}
           className="panel-heatmap-pointer absolute inset-0 h-full w-full"
           {...pointer}
         />
